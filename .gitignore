@@ -1,0 +1,24 @@
+# Private Notizen (DNS, Umstellung) – nie veröffentlichen
+_privat/
+
+# Original-Fotos mit vollen Metadaten – nur die vorbereiteten Bilder aus assets/fotos/ gehören ins Repo
+fotos-original/
+*.heic
+*.HEIC
+*.raw
+*.dng
+*.cr2
+*.nef
+*.arw
+
+# System und Editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.claude/settings.local.json
+.env
+*.log
+
+# Lokale Werkzeug-Einstellungen
+.claude/

@@ -1,0 +1,211 @@
+/* georgaigner.net – Layout auf Basis der GeoaiG-Tokens
+   Farben, Schrift und Radien 1:1 aus Branding/marke/tokens/geoaig.css.
+   Unterschied: Nunito wird lokal geladen (kein Google-Fonts-Aufruf, DSGVO). */
+
+@font-face{
+  font-family:'Nunito';
+  src:url('../marke/fonts/Nunito-Variable.ttf') format('truetype');
+  font-weight:200 1000;
+  font-style:normal;
+  font-display:swap;
+}
+
+:root{
+  --geoaig-ink:#101B3D;
+  --geoaig-primary:#1F3A7A;
+  --geoaig-blue:#3B63B8;
+  --geoaig-light:#8FB0EE;
+  --geoaig-tint:#DFE7F7;
+  --geoaig-paper:#F3F2F2;
+  --geoaig-font:'Nunito',system-ui,sans-serif;
+  --geoaig-radius:14px;
+  --geoaig-radius-sm:12px;
+  --geoaig-radius-pill:999px;
+
+  --breite:1080px;
+  --text-breite:68ch;
+  --abstand:clamp(20px,4vw,40px);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;min-height:100vh;display:flex;flex-direction:column;
+  background:var(--geoaig-paper);color:var(--geoaig-ink);
+  font:400 17px/1.65 var(--geoaig-font);
+}
+main{flex:1}
+img{max-width:100%;height:auto;display:block}
+
+h1,h2,h3{font-weight:900;letter-spacing:-.02em;line-height:1.15;color:var(--geoaig-ink);margin:0 0 .5em}
+h1{font-size:clamp(2.1rem,5vw,3.4rem)}
+h2{font-size:clamp(1.5rem,3vw,2rem);margin-top:1.6em}
+h3{font-size:1.2rem}
+p{margin:0 0 1em}
+a{color:var(--geoaig-primary);text-decoration-thickness:2px;text-underline-offset:3px}
+a:hover{color:var(--geoaig-ink)}
+:focus-visible{outline:3px solid var(--geoaig-blue);outline-offset:3px;border-radius:4px}
+
+.huelle{max-width:var(--breite);margin:0 auto;padding:0 var(--abstand)}
+.lesetext{max-width:var(--text-breite)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.springen{position:absolute;left:-999px;top:8px;background:var(--geoaig-ink);color:#fff;padding:8px 14px;border-radius:var(--geoaig-radius-sm);z-index:100}
+.springen:focus{left:8px;color:#fff}
+
+/* ---------- Kopfzeile ---------- */
+.kopf{background:var(--geoaig-paper);border-bottom:1px solid var(--geoaig-tint);position:sticky;top:0;z-index:20}
+.kopf .huelle{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+.logo{display:block;flex:none;padding:6px 0}
+.logo img{height:34px;width:auto}
+.nav-knopf{display:none;font:800 15px var(--geoaig-font);color:var(--geoaig-primary);background:transparent;border:2px solid var(--geoaig-primary);border-radius:var(--geoaig-radius-pill);padding:6px 16px;cursor:pointer}
+.nav ul{list-style:none;margin:0;padding:0;display:flex;gap:4px;flex-wrap:wrap}
+.nav a{display:block;font-weight:800;font-size:15px;text-decoration:none;color:var(--geoaig-primary);padding:8px 14px;border-radius:var(--geoaig-radius-pill)}
+.nav a:hover{background:var(--geoaig-tint);color:var(--geoaig-ink)}
+.nav a[aria-current="page"]{background:var(--geoaig-primary);color:#fff}
+
+@media (max-width:760px){
+  .nav-knopf{display:block}
+  .nav{position:absolute;left:0;right:0;top:100%;background:var(--geoaig-paper);border-bottom:1px solid var(--geoaig-tint);display:none}
+  .nav.offen{display:block}
+  .nav ul{flex-direction:column;padding:8px var(--abstand) 16px}
+  .nav a{padding:12px 14px}
+  .kein-js .nav{position:static;display:block}
+}
+
+/* ---------- Bühne (Seitenkopf) ---------- */
+.buehne{background:var(--geoaig-ink);color:#fff;padding:clamp(48px,9vw,96px) 0 clamp(40px,7vw,72px);position:relative;overflow:hidden}
+.buehne h1{color:#fff;margin-bottom:.3em}
+.buehne p{color:#C9D8F5;font-size:1.15rem;max-width:56ch}
+.buehne .zeile{font-weight:800;color:var(--geoaig-light);letter-spacing:.06em;text-transform:uppercase;font-size:.8rem;margin-bottom:1em}
+.buehne-gg{position:absolute;right:-40px;bottom:-30px;width:min(46vw,460px);opacity:.09;pointer-events:none}
+.buehne--klein{padding:clamp(36px,6vw,64px) 0 clamp(28px,5vw,48px)}
+
+/* ---------- Abschnitte ---------- */
+.abschnitt{padding:clamp(40px,7vw,72px) 0}
+.abschnitt--weiss{background:#fff}
+.abschnitt > .huelle > h2:first-child{margin-top:0}
+
+/* ---------- Kacheln ---------- */
+.kacheln{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.kachel{background:#fff;border-radius:var(--geoaig-radius);padding:24px;border:2px solid transparent;display:flex;flex-direction:column;gap:6px;color:inherit;text-decoration:none;transition:border-color .15s,transform .15s}
+.abschnitt--weiss .kachel{background:var(--geoaig-paper)}
+a.kachel:hover{border-color:var(--geoaig-blue);transform:translateY(-2px);color:inherit}
+.kachel h3{margin:0}
+.kachel p{margin:0;color:#3a4566}
+.kachel .mehr{margin-top:auto;padding-top:10px;font-weight:800;color:var(--geoaig-primary)}
+.kachel-symbol{width:52px;height:52px;border-radius:var(--geoaig-radius-sm);background:var(--geoaig-tint);color:var(--geoaig-primary);display:grid;place-items:center;margin-bottom:8px}
+.kachel-symbol svg{width:28px;height:28px}
+.kachel-icon{width:64px;height:64px;margin-bottom:8px}
+
+/* ---------- Tags, Knöpfe ---------- */
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag{display:inline-block;font:800 12px var(--geoaig-font);padding:4px 11px;border-radius:var(--geoaig-radius-pill);background:var(--geoaig-tint);color:var(--geoaig-primary)}
+.btn{display:inline-block;font:800 16px var(--geoaig-font);padding:12px 20px;border-radius:var(--geoaig-radius);border:2px solid var(--geoaig-primary);background:var(--geoaig-primary);color:#fff;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--geoaig-ink);border-color:var(--geoaig-ink);color:#fff}
+.btn-outline{background:transparent;color:var(--geoaig-primary)}
+.btn-outline:hover{background:var(--geoaig-tint);color:var(--geoaig-ink);border-color:var(--geoaig-primary)}
+.buehne .btn{background:#fff;border-color:#fff;color:var(--geoaig-ink)}
+.buehne .btn:hover{background:var(--geoaig-tint);border-color:var(--geoaig-tint)}
+.buehne .btn-outline{background:transparent;color:#fff;border-color:var(--geoaig-light)}
+.buehne .btn-outline:hover{background:var(--geoaig-primary);color:#fff}
+.knoepfe{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+
+/* ---------- Zwei Spalten ---------- */
+.zweispaltig{display:grid;gap:clamp(24px,5vw,56px);grid-template-columns:1fr}
+@media (min-width:860px){.zweispaltig{grid-template-columns:1.4fr 1fr;align-items:start}}
+.kasten{background:#fff;border-radius:var(--geoaig-radius);padding:24px}
+.abschnitt--weiss .kasten{background:var(--geoaig-paper)}
+.kasten h3{margin-top:0}
+.liste{list-style:none;margin:0;padding:0}
+.liste li{padding:12px 0;border-bottom:1px solid var(--geoaig-tint)}
+.liste li:last-child{border-bottom:0}
+.liste .datum{display:block;font-weight:800;color:var(--geoaig-blue);font-size:.9rem}
+
+/* ---------- Foto-Alben ---------- */
+.album-kopf{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px}
+.album-kopf p{margin:0;color:#3a4566}
+.galerie{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));margin-top:20px}
+.galerie button{all:unset;cursor:zoom-in;display:block;border-radius:var(--geoaig-radius-sm);overflow:hidden;aspect-ratio:4/3;background:var(--geoaig-tint)}
+.galerie button:focus-visible{outline:3px solid var(--geoaig-blue);outline-offset:3px}
+.galerie img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.galerie button:hover img{transform:scale(1.04)}
+.platzhalter{border-radius:var(--geoaig-radius-sm);aspect-ratio:4/3;background:repeating-linear-gradient(135deg,var(--geoaig-tint) 0 14px,#e8eef9 14px 28px);display:grid;place-items:center;color:var(--geoaig-primary);font-weight:800;font-size:.9rem;text-align:center;padding:12px}
+
+/* Leuchtkasten */
+.leuchtkasten{position:fixed;inset:0;background:rgba(16,27,61,.94);display:none;z-index:50;align-items:center;justify-content:center;padding:56px 64px}
+.leuchtkasten.offen{display:flex}
+.leuchtkasten figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:12px;max-width:100%;max-height:100%}
+.leuchtkasten img{max-width:100%;max-height:calc(100vh - 140px);border-radius:var(--geoaig-radius-sm);object-fit:contain}
+.leuchtkasten figcaption{color:#C9D8F5;font-weight:600;text-align:center}
+.lk-knopf{position:absolute;background:rgba(255,255,255,.1);color:#fff;border:0;width:48px;height:48px;border-radius:50%;font:900 24px/1 var(--geoaig-font);cursor:pointer;display:grid;place-items:center}
+.lk-knopf:hover{background:rgba(255,255,255,.22)}
+.lk-zu{top:14px;right:14px}
+.lk-zurueck{left:10px;top:50%;transform:translateY(-50%)}
+.lk-vor{right:10px;top:50%;transform:translateY(-50%)}
+@media (max-width:600px){.leuchtkasten{padding:56px 8px}.lk-zurueck,.lk-vor{top:auto;bottom:12px;transform:none}}
+
+/* ---------- Kontakt ---------- */
+.kontakt-mail{font-size:clamp(1.2rem,3vw,1.6rem);font-weight:900;word-break:break-all}
+.profil-links{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.profil-links a{display:flex;align-items:center;gap:12px;background:#fff;border-radius:var(--geoaig-radius-sm);padding:14px 16px;text-decoration:none;font-weight:800}
+.profil-links a:hover{background:var(--geoaig-tint)}
+.profil-links svg{width:22px;height:22px;flex:none}
+
+/* ---------- Rechtstexte ---------- */
+.rechtstext h2{font-size:1.3rem;margin-top:1.8em}
+.rechtstext dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 20px;margin:0 0 1em}
+.rechtstext dt{font-weight:800}
+.rechtstext dd{margin:0}
+
+/* ---------- Entwurfs-Markierung: vor Veröffentlichung entfernen ---------- */
+.todo{background:transparent;color:var(--geoaig-blue);border:2px dashed var(--geoaig-light);border-radius:6px;padding:0 5px;font-weight:700}
+.entwurf-hinweis{background:var(--geoaig-tint);color:var(--geoaig-ink);font-weight:700;font-size:.85rem;text-align:center;padding:6px 12px}
+
+/* ---------- Fußzeile ---------- */
+.fuss{background:var(--geoaig-ink);color:#C9D8F5;padding:36px 0;margin-top:auto}
+.fuss .huelle{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+.fuss img{height:26px;width:auto}
+.fuss ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 22px}
+.fuss a{color:#fff;font-weight:700;text-decoration:none}
+.fuss a:hover{color:var(--geoaig-light);text-decoration:underline}
+.fuss small{font-size:.85rem;width:100%}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ---------- Foto-Übersicht und Themen ---------- */
+.alben{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.album-karte{display:flex;flex-direction:column;background:#fff;border-radius:var(--geoaig-radius);overflow:hidden;text-decoration:none;color:inherit;border:2px solid transparent;transition:border-color .15s,transform .15s}
+a.album-karte:hover{border-color:var(--geoaig-blue);transform:translateY(-2px);color:inherit}
+.album-karte img{aspect-ratio:3/2;width:100%;object-fit:cover}
+.album-karte .platzhalter{aspect-ratio:3/2;border-radius:0}
+.album-text{display:flex;flex-direction:column;padding:16px 20px 20px}
+.album-text strong{font-weight:900;font-size:1.25rem}
+.album-text span{color:#3a4566}
+.album-karte--bald{opacity:.75}
+
+.themen-nav{background:#fff;border-bottom:1px solid var(--geoaig-tint);position:sticky;top:72px;z-index:10}
+.themen-nav ul{list-style:none;margin:0;padding:10px 0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin}
+.themen-nav a{display:block;white-space:nowrap;font-weight:800;font-size:14px;text-decoration:none;padding:6px 14px;border-radius:var(--geoaig-radius-pill);background:var(--geoaig-tint);color:var(--geoaig-primary)}
+.themen-nav a:hover{background:var(--geoaig-primary);color:#fff}
+.thema{scroll-margin-top:140px;padding-top:12px}
+.thema + .thema{margin-top:clamp(32px,5vw,56px)}
+.thema .album-kopf h2{margin:0}
+.thema .galerie{grid-template-columns:repeat(2,1fr)}
+@media (min-width:640px){.thema .galerie{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:900px){.thema .galerie{grid-template-columns:repeat(5,1fr)}}
+@media (max-width:760px){.themen-nav{top:60px}}
+
+/* ---------- Startseite: Banner mit Foto ---------- */
+.buehne--foto{padding:0;display:flex;align-items:center;min-height:clamp(460px,72vh,700px)}
+.buehne-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 50%}
+.buehne--foto::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,27,61,0) 0%,rgba(16,27,61,0) 38%,rgba(16,27,61,.72) 62%,rgba(16,27,61,.9) 100%)}
+.buehne--foto .huelle{position:relative;z-index:1;width:100%;display:flex;justify-content:flex-end}
+.buehne-text{max-width:460px;padding:48px 0}
+.buehne--foto h1{text-shadow:0 2px 18px rgba(16,27,61,.45)}
+@media (max-width:860px){
+  .buehne--foto{display:block;min-height:0}
+  .buehne-foto{position:static;aspect-ratio:3/2;height:auto;object-position:center}
+  .buehne--foto::after{display:none}
+  .buehne--foto .huelle{display:block}
+  .buehne-text{max-width:none;padding:32px 0 40px}
+}

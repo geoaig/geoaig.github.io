@@ -1,0 +1,38 @@
+{
+  "color": {
+    "ink": "#101B3D",
+    "primary": "#1F3A7A",
+    "blue": "#3B63B8",
+    "light": "#8FB0EE",
+    "tint": "#DFE7F7",
+    "paper": "#F3F2F2"
+  },
+  "font": {
+    "family": "Nunito",
+    "heading": 900,
+    "body": 400
+  },
+  "radius": {
+    "base": 14,
+    "small": 12,
+    "pill": 999
+  },
+  "wordmark": {
+    "onLight": [
+      "#101B3D",
+      "#1F3A7A",
+      "#3B63B8",
+      "#3B63B8",
+      "#1F3A7A",
+      "#101B3D"
+    ],
+    "onDark": [
+      "#FFFFFF",
+      "#C9D8F5",
+      "#8FB0EE",
+      "#8FB0EE",
+      "#C9D8F5",
+      "#FFFFFF"
+    ]
+  }
+}

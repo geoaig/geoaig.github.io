@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="de-AT" class="kein-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IT · Georg Aigner</title>
+  <meta name="description" content="IT-Projekte von Georg Aigner: kleine Apps und Werkzeuge unter dem Namen GeoaiG.">
+  <meta name="theme-color" content="#101B3D">
+  <link rel="icon" href="/assets/marke/logo/geoaig-icon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/marke/logo/geoaig-icon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/marke/logo/geoaig-icon-180.png">
+  <link rel="preload" href="/assets/marke/fonts/Nunito-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+  <a class="springen" href="#inhalt">Zum Inhalt springen</a>
+  <header class="kopf">
+    <div class="huelle">
+      <a class="logo" href="/" aria-label="Startseite"><img src="/assets/marke/logo/geoaig-wordmark.svg" alt="GeoaiG" width="168" height="40"></a>
+      <button class="nav-knopf" type="button" aria-expanded="false" aria-controls="hauptnav">Menü</button>
+      <nav class="nav" id="hauptnav" aria-label="Hauptnavigation">
+        <ul>
+          <li><a href="/">Start</a></li>
+          <li><a href="/fotos/">Fotos</a></li>
+          <li><a href="/musik/">Musik &amp; Chor</a></li>
+          <li><a href="/it/" aria-current="page">IT</a></li>
+          <li><a href="/kontakt/">Kontakt</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inhalt">
+    <section class="buehne buehne--klein">
+      <img class="buehne-gg" src="/assets/marke/logo/geoaig-mark.svg" alt="" aria-hidden="true">
+      <div class="huelle">
+        <p class="zeile">IT</p>
+        <h1>Selbst gebaut</h1>
+        <p>Unter dem Namen GeoaiG entstehen kleine Apps für Windows und Android. Meistens, weil mich ein Handgriff zu oft genervt hat.</p>
+      </div>
+    </section>
+
+    <section class="abschnitt">
+      <div class="huelle">
+        <h2>Apps</h2>
+        <div class="kacheln">
+          <article class="kachel" id="drive">
+            <img class="kachel-icon" src="/assets/icons/geoaig-drive-icon.svg" alt="" width="64" height="64">
+            <h3>GeoaiG Drive</h3>
+            <p>Bindet WebDAV-Ordner als Laufwerke in Windows ein und zeigt den Verbindungsstatus in der Taskleiste.</p>
+            <div class="tags"><span class="tag">Windows</span><span class="tag">Flutter</span><span class="tag">rclone</span></div>
+          </article>
+          <article class="kachel" id="scan">
+            <img class="kachel-icon" src="/assets/icons/geoaig-scan-icon.svg" alt="" width="64" height="64">
+            <h3>GG Scan</h3>
+            <p>Scannt über einen Netzwerk-Scanner mehrere Seiten in ein PDF oder als einzelne JPGs und gibt sie direkt weiter.</p>
+            <div class="tags"><span class="tag">Android</span><span class="tag">Windows</span><span class="tag">Kotlin</span></div>
+          </article>
+          <article class="kachel" id="notenkonverter">
+            <img class="kachel-icon" src="/assets/icons/geoaig-notenkonverter-icon.svg" alt="" width="64" height="64">
+            <h3>Notenkonverter</h3>
+            <p>Notendateien ins Fenster ziehen, Format wählen, fertig: wandelt capella, MusicXML, MuseScore und MIDI um, mit Korrekturen für den Import in Sibelius.</p>
+            <div class="tags"><span class="tag">Windows</span><span class="tag">Flutter</span></div>
+          </article>
+          <article class="kachel" id="chor-app">
+            <span class="kachel-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></span>
+            <h3>Chor-App</h3>
+            <p>Für meinen Chor: Noten ansehen und anhören, Probenplan und Konzerte. Eine Android-App für die Sängerinnen und Sänger, dazu ein Windows-Programm zum Aufbereiten der Noten.</p>
+            <div class="tags"><span class="tag">Android</span><span class="tag">Windows</span><span class="tag">Flutter</span></div>
+          </article>
+          <article class="kachel" id="devmode">
+            <img class="kachel-icon" src="/assets/icons/geoaig-devmode-icon.svg" alt="" width="64" height="64">
+            <h3>Dev-Modus</h3>
+            <p>Schaltet Entwicklermodus und USB-Debugging am Handy mit einem Tipp ein und aus, als Kachel, Widget oder App.</p>
+            <div class="tags"><span class="tag">Android</span><span class="tag">Kotlin</span></div>
+          </article>
+          <article class="kachel" id="netz-aus-an">
+            <span class="kachel-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1.2" fill="currentColor"/></svg></span>
+            <h3>Netz Aus/An</h3>
+            <p>Schaltet WLAN und mobile Daten gemeinsam mit einem Tipp aus und wieder an, über eine Kachel in den Schnelleinstellungen oder ein Widget.</p>
+            <div class="tags"><span class="tag">Android</span><span class="tag">Kotlin</span></div>
+          </article>
+        </div>
+
+        <h2>Werkzeuge</h2>
+        <div class="kacheln">
+          <article class="kachel" id="horizont">
+            <span class="kachel-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 14l18-3"/><circle cx="16" cy="8.5" r="1.3"/></svg></span>
+            <h3>Horizont ausrichten</h3>
+            <p>Zusatzmodul für Lightroom Classic: richtet Fotos automatisch am Horizont aus, ohne leere Ecken und ohne das Seitenverhältnis zu ändern.</p>
+            <div class="tags"><span class="tag">Lightroom</span><span class="tag">Lua</span><span class="tag">OpenCV</span></div>
+          </article>
+          <article class="kachel" id="partituren">
+            <span class="kachel-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 14h7M9 17h7"/></svg></span>
+            <h3>Partitur-Werkzeugkasten</h3>
+            <p>Skripte für Chorpartituren: einzelne Stimmen markieren oder als eigene Stimme ausschneiden, Scans bereinigen und Noten per Notenerkennung als MusicXML ausgeben.</p>
+            <div class="tags"><span class="tag">PowerShell</span><span class="tag">Notenerkennung</span></div>
+          </article>
+          <article class="kachel" id="haushaltsbuch">
+            <span class="kachel-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/></svg></span>
+            <h3>Haushaltsbuch</h3>
+            <p>Liest Umsatzlisten von Bank und PayPal ein und ordnet die Ausgaben Kategorien zu. Läuft komplett im Browser, die Daten verlassen den Rechner nicht.</p>
+            <div class="tags"><span class="tag">HTML</span><span class="tag">JavaScript</span></div>
+          </article>
+          <article class="kachel" id="kalender">
+            <span class="kachel-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+            <h3>Feiertage und Schulferien Steiermark</h3>
+            <p>Ein Kalender zum Abonnieren, etwa in Outlook: gesetzliche Feiertage in Österreich und die Schulferien der Steiermark, aktualisiert sich von selbst.</p>
+            <p><a href="https://georgaigner.net/kalender-steiermark/ferien.ics">Kalender-Adresse zum Abonnieren</a></p>
+            <div class="tags"><span class="tag">iCalendar</span><span class="tag">GitHub</span></div>
+          </article>
+          <article class="kachel" id="outlook-mcp">
+            <span class="kachel-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+            <h3>Outlook für KI-Assistenten</h3>
+            <p>Ein lokaler MCP-Server, über den ein KI-Assistent Mail und Kalender eines privaten Microsoft-Kontos lesen kann. Senden und Löschen nur nach ausdrücklicher Bestätigung.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">MCP</span><span class="tag">Microsoft Graph</span></div>
+          </article>
+        </div>
+
+        <h2>Gestaltung</h2>
+        <div class="kacheln">
+          <article class="kachel" id="marke">
+            <img class="kachel-icon" src="/assets/marke/logo/geoaig-icon.svg" alt="" width="64" height="64">
+            <h3>GeoaiG</h3>
+            <p>Mein eigenes Logo und Farbsystem, das alle Apps zusammenhält: Tintenblau, die Schrift Nunito und ein gespiegeltes G am Ende.</p>
+            <div class="tags"><span class="tag">Branding</span><span class="tag">SVG</span></div>
+          </article>
+          <article class="kachel" id="webseite">
+            <span class="kachel-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
+            <h3>Diese Webseite</h3>
+            <p>Statisches HTML, CSS und ein bisschen JavaScript, gehostet auf GitHub Pages. Ohne Cookies und ohne Tracking.</p>
+            <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">GitHub Pages</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="abschnitt abschnitt--weiss">
+      <div class="huelle lesetext">
+        <h2>Wie ich arbeite</h2>
+        <p>Angefangen hat es mit Basic am C64 und Turbo Pascal, gelernt habe ich Elektronik und Nachrichtentechnik. Beruflich kenne ich Software aus vielen Blickwinkeln: im Support, bei der Software-Standardisierung, in Kundenprojekten und heute im Produktmanagement.</p>
+        <p>Privat baue ich die kleinen Werkzeuge, die mir im Alltag fehlen, vom Notenkonverter für den Chor bis zum Lightroom-Modul für meine Fotos.</p>
+        <p>Die meisten Projekte sind für den eigenen Gebrauch entstanden und nicht öffentlich erhältlich.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="fuss">
+    <div class="huelle">
+      <a href="/" aria-label="Startseite"><img src="/assets/marke/logo/geoaig-wordmark-dark.svg" alt="GeoaiG" width="110" height="26"></a>
+      <ul>
+        <li><a href="/kontakt/">Kontakt</a></li>
+        <li><a href="/offenlegung/">Offenlegung</a></li>
+        <li><a href="/datenschutz/">Datenschutz</a></li>
+      </ul>
+      <small>© <span data-jahr>2026</span> Georg Aigner. Fotos und Texte, wenn nicht anders angegeben, von mir. Keine Cookies, kein Tracking.</small>
+    </div>
+  </footer>
+  <script src="/assets/js/site.js"></script>
+</body>
+</html>
