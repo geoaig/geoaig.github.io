@@ -24,6 +24,7 @@ export const SEITEN = [
       buehne([
         { k: 'bild', t: 'bannerbild', l: 'Titelbild' },
         { k: 'bildAlt', t: 'text', l: 'Bildbeschreibung (für Screenreader)', hilfe: 'Beschreibe, was auf dem Titelbild zu sehen ist.' },
+        { k: 'bildCopyright', t: 'text', l: 'Copyright des Titelbilds (optional)', hilfe: 'Nur wenn das Foto nicht von dir ist, z. B. „© Max Muster“. Erscheint klein unten rechts auf dem Bild. Leer = von mir.' },
         { t: 'gruppe', k: 'knopf1', l: 'Erster Knopf', felder: [{ k: 'text', t: 'text', l: 'Beschriftung' }, { k: 'href', t: 'text', l: 'Ziel', hilfe: 'z. B. /fotos/ oder /kontakt/' }] },
         { t: 'gruppe', k: 'knopf2', l: 'Zweiter Knopf', felder: [{ k: 'text', t: 'text', l: 'Beschriftung' }, { k: 'href', t: 'text', l: 'Ziel' }] },
       ]),
@@ -60,13 +61,13 @@ export const SEITEN = [
         t: 'liste', k: 'alben', l: 'Alben (Reiseziele)', titelFeld: 'titel', einzahl: 'Album', slugVon: 'titel',
         hilfe: 'Jedes Album bekommt eine eigene Seite unter /fotos/<Ordnername>/. Die Fotos selbst verwaltest du unter „Fotos verwalten“.',
         loeschHinweis: 'Das Album verschwindet von der Website. Die Fotodateien bleiben auf deinem Rechner im Projektordner (assets/fotos) liegen.',
-        neu: { id: '', titel: 'Neues Album', untertitel: '', kommend: true },
+        neu: { id: '', titel: 'Neues Album', untertitel: '', kommend: false, zeile: '', einleitung: '', seitenBeschreibung: '', themen: [{ id: 'fotos', name: 'Fotos', text: '' }] },
         item: [
           { k: 'id', t: 'id', l: 'Ordnername', hilfe: 'Kleinbuchstaben, Ziffern, Bindestrich. Nach dem Anlegen nicht mehr änderbar.', sperreNachAnlegen: true },
           { k: 'titel', t: 'text', l: 'Titel' },
           { k: 'untertitel', t: 'text', l: 'Zeile auf der Karte', hilfe: 'z. B. „August 2026 · Nuuk, Diskobucht“' },
           { k: 'kommend', t: 'ja-nein', l: 'Album folgt erst (noch ohne eigene Seite)', hilfe: 'Angehakt zeigt die Übersicht nur einen Platzhalter „Folgt“.' },
-          { k: 'titelbild', t: 'albumfoto', l: 'Titelbild der Karte', nurWenn: { kommend: false }, hilfe: 'Foto aus diesem Album. Mehr unter „Fotos verwalten“.' },
+          { k: 'titelbild', t: 'albumfoto', l: 'Titelbild der Karte', nurWenn: { kommend: false }, hilfe: 'Foto aus diesem Album. Ein Copyright des Fotos erscheint automatisch auch auf der Karte.' },
           { k: 'titelbildAlt', t: 'text', l: 'Bildbeschreibung des Titelbilds', nurWenn: { kommend: false } },
           { k: 'zeile', t: 'text', l: 'Kleine Zeile über der Überschrift', nurWenn: { kommend: false }, hilfe: 'z. B. „August 2026“' },
           { k: 'einleitung', t: 'area', l: 'Einleitung der Albumseite', zeilen: 3, nurWenn: { kommend: false } },

@@ -12,7 +12,9 @@ http://127.0.0.1:8090 im Browser, nur von diesem Rechner aus erreichbar.
   als Formular bearbeiten. Mit „Speichern“ werden die Seiten neu erzeugt und rechts in der Vorschau gezeigt.
 - **Fotos verwalten**: Fotos per Drag & Drop hochladen (werden automatisch gedreht, verkleinert und von allen
   Metadaten wie GPS und Kamera befreit), Bildtexte ändern, Reihenfolge festlegen, löschen, Albumtitelbild wählen.
-  Neue Alben und Themen legst du unter „Fotos & Alben“ an.
+  Neue Alben und Themen legst du unter „Fotos & Alben“ an. Alben, die noch auf „folgt“ stehen, schaltest du
+  in „Fotos verwalten“ mit einem Klick frei. Für Fotos, die nicht von dir sind, gibt es ein Feld „Copyright“:
+  Der Text erscheint klein unten rechts auf dem Foto (Vorschau und Großansicht).
 - **Veröffentlichen**: zeigt, was sich geändert hat, prüft auf Privates (E-Mail-Adressen im Klartext, IP-Adressen
   aus dem Heimnetz) und lädt nach deiner Bestätigung zu GitHub hoch. Ein bis zwei Minuten später ist es online.
 

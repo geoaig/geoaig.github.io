@@ -4,7 +4,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, rmSync, rmdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { schreibeAlbum, albumPfad } from './lib/album.mjs';
+import { schreibeAlbum, albumPfad, leseAlbum } from './lib/album.mjs';
 
 export const WURZEL = fileURLToPath(new URL('..', import.meta.url)).replace(/[\\/]+$/, '');
 const MARKE = '<!-- Diese Seite wird aus inhalt/*.json erzeugt. Nicht von Hand ändern, sondern im Editor („Editor starten.cmd“). -->';
@@ -192,6 +192,13 @@ ${extraFuss}  <script src="/assets/js/site.js"></script>
 }
 
 // ---------------------------------------------------------------- Seiten
+// Copyright des Albumtitelbilds: kommt vom Foto selbst (Feld „Copyright“ in „Fotos verwalten“)
+function titelCopyright(album) {
+  const [thema, , datei] = String(album.titelbild || '').split('/');
+  if (!thema || !datei) return '';
+  try { return leseAlbum(WURZEL, `${album.id}/${thema}`).find((f) => f.datei === datei)?.c || ''; } catch { return ''; }
+}
+
 export function bauen() {
   const inhalt = laden();
   const struktur = pruefeStruktur(inhalt);
@@ -206,7 +213,10 @@ export function bauen() {
   seite({
     pfad: 'index.html', aktiv: 'start', titel: '', beschreibung: st.beschreibung,
     buehne: `    <section class="buehne buehne--foto">
-      <img class="buehne-foto" src="${escA(bild.src)}" srcset="${escA(bild.klein)} ${kleinBreite}w, ${escA(bild.src)} ${bild.b}w" sizes="100vw" alt="${escA(bb.bildAlt || st.buehne.bildAlt || '')}" width="${bild.b}" height="${bild.h}" fetchpriority="high">
+      <div class="buehne-bild">
+        <img class="buehne-foto" src="${escA(bild.src)}" srcset="${escA(bild.klein)} ${kleinBreite}w, ${escA(bild.src)} ${bild.b}w" sizes="100vw" alt="${escA(bb.bildAlt || '')}" width="${bild.b}" height="${bild.h}" fetchpriority="high">${bb.bildCopyright ? `
+        <span class="foto-c">${esc(bb.bildCopyright)}</span>` : ''}
+      </div>
       <div class="huelle">
         <div class="buehne-text">
           <p class="zeile">${inl(bb.zeile)}</p>
@@ -267,7 +277,7 @@ ${fo.alben.map((a) => a.kommend
           </div>`
     : `          <a class="album-karte" href="/fotos/${a.id}/">
             ${a.titelbild
-      ? `<img src="/assets/fotos/${a.id}/${escA(a.titelbild)}" alt="${escA(a.titelbildAlt || '')}" loading="lazy" width="640" height="427">`
+      ? `<span class="album-bild"><img src="/assets/fotos/${a.id}/${escA(a.titelbild)}" alt="${escA(a.titelbildAlt || '')}" loading="lazy" width="640" height="427">${titelCopyright(a) ? `<span class="foto-c">${esc(titelCopyright(a))}</span>` : ''}</span>`
       : '<div class="platzhalter">Titelbild folgt</div>'}
             <span class="album-text"><strong>${inl(a.titel)}</strong><span>${inl(a.untertitel || '')}</span></span>
           </a>`).join('\n')}

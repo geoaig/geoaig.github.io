@@ -278,6 +278,7 @@
   async function fotosAnsicht() {
     const [{ alben }, inhalt] = await Promise.all([api('GET', '/api/fotos'), api('GET', '/api/inhalt/fotos')]);
     zustand.fotoAlben = alben; zustand.fotosJson = inhalt;
+    zustand.fotoAlbumFolgt = inhalt.alben.filter((a) => a.kommend);
     zustand.fotoAlbum = zustand.fotoAlbum && alben.some((a) => a.id === zustand.fotoAlbum) ? zustand.fotoAlbum : alben[0]?.id;
     zustand.speichern = fotosSpeichern;
     fotosZeichnen();
@@ -286,7 +287,10 @@
   function fotosZeichnen() {
     const wurzel = $('#inhalt'); const scroll = wurzel.scrollTop;
     const alben = zustand.fotoAlben;
-    if (!alben.length) { wurzel.replaceChildren(h('h1', { text: 'Fotos verwalten' }), h('p', {}, 'Es gibt noch kein Album mit eigener Seite. Lege unter „Fotos & Alben“ ein Album an (Haken „Album folgt erst“ entfernen) und ein Thema darin, dann kannst du hier Fotos hochladen.')); return; }
+    const folgt = zustand.fotoAlbumFolgt.length ? h('div', { class: 'hinweis' }, h('b', {}, 'Noch ohne eigene Seite: '),
+      zustand.fotoAlbumFolgt.map((a) => h('button', { type: 'button', class: 'knopf knopf--klein', style: 'margin:0 6px 4px 0', onclick: () => freischalten(a.id) }, `${a.titel} freischalten`)),
+      h('p', { class: 'hilfe' }, 'Ein Album kommt hier erst zum Hochladen von Fotos vor, wenn es eine Seite hat. „Freischalten“ legt die Seite mit einem Thema an. Die Titel änderst du danach unter „Fotos & Alben“.')) : null;
+    if (!alben.length) { fuelle(wurzel, h('h1', { text: 'Fotos verwalten' }), folgt, h('p', {}, 'Es gibt noch kein Album mit eigener Seite. Lege unter „Fotos & Alben“ ein Album an oder schalte oben eines frei.')); return; }
     const album = alben.find((a) => a.id === zustand.fotoAlbum);
     vorschauLaden(`/fotos/${album.id}/`);
     const wahl = h('select', { id: 'album-wahl', 'aria-label': 'Album', onchange: (e) => { if (zustand.geaendert && !confirm('Ungespeicherte Änderungen an Fotos verwerfen?')) { e.target.value = zustand.fotoAlbum; return; } sauber(); zustand.fotoAlbum = e.target.value; fotosAnsicht(); } },
@@ -297,23 +301,28 @@
       h('h1', { text: 'Fotos verwalten' }),
       h('p', { class: 'untertitel' }, 'Fotos hochladen, Bildtexte ändern, Reihenfolge festlegen und löschen. Beim Hochladen werden die Fotos verkleinert und GPS- und Kameradaten entfernt. Bitte nur Fotos ohne erkennbare Personen.'),
       h('div', { class: 'feld' }, h('label', { for: 'album-wahl' }, 'Album'), wahl),
+      folgt,
       album.themen.length ? null : h('p', { class: 'leer' }, 'Dieses Album hat noch kein Thema. Lege unter „Fotos & Alben“ ein Thema an.'),
       album.themen.map((t) => themaZeichnen(album, t, titel)));
     wurzel.scrollTop = scroll;
   }
 
   function themaZeichnen(album, t, titelbild) {
-    t.fotos.forEach((f) => { f._lokal = f._lokal || { text: f.text, weg: false }; });
+    t.fotos.forEach((f) => { f._lokal = f._lokal || { text: f.text, c: f.c || '', weg: false }; });
     const raster = h('div', { class: 'raster' });
     const textVorgabe = h('input', { type: 'text', value: t.name, 'aria-label': 'Bildtext für neue Fotos' });
     textVorgabe.value = t.name;
+    const urheberVorgabe = h('input', { type: 'text', placeholder: 'z. B. © Max Muster (leer = von mir)', 'aria-label': 'Copyright für neue Fotos', oninput: (e) => { t._neuC = e.target.value; } });
+    urheberVorgabe.value = t._neuC || '';
     t.fotos.forEach((f, i) => {
       const ist = titelbild === `${t.id}/klein/${f.datei}`;
       const eingabe = h('input', { type: 'text', 'aria-label': 'Bildtext', placeholder: 'Bildtext (leer = keiner)', disabled: f._lokal.weg ? true : null, oninput: (e) => { f._lokal.text = e.target.value; t._dirty = true; aenderung(); } });
       eingabe.value = f._lokal.text;
+      const urheber = h('input', { type: 'text', 'aria-label': 'Copyright', placeholder: '© Urheber (leer = von mir)', disabled: f._lokal.weg ? true : null, oninput: (e) => { f._lokal.c = e.target.value; t._dirty = true; aenderung(); } });
+      urheber.value = f._lokal.c;
       raster.append(h('div', { class: 'foto' + (f._lokal.weg ? ' entfernen' : '') },
         h('img', { src: `/site/assets/fotos/${album.id}/${t.id}/klein/${f.datei}`, alt: f.text || f.datei, loading: 'lazy' }),
-        h('div', { class: 'unten' }, eingabe,
+        h('div', { class: 'unten' }, eingabe, urheber,
           ist ? h('span', { class: 'titel-marke' }, '★ Albumtitel') : null,
           h('div', { class: 'reihe' },
             i > 0 ? h('button', { type: 'button', class: 'knopf knopf--klein', 'aria-label': 'Nach vorn', onclick: () => { [t.fotos[i - 1], t.fotos[i]] = [t.fotos[i], t.fotos[i - 1]]; t._dirty = true; aenderung(); fotosZeichnen(); } }, '←') : null,
@@ -323,30 +332,45 @@
               : h('button', { type: 'button', class: 'knopf knopf--klein knopf--gefahr', 'aria-label': 'Foto löschen', onclick: () => { f._lokal.weg = true; t._dirty = true; aenderung(); fotosZeichnen(); } }, '✕'),
             !ist && !f._lokal.weg ? h('button', { type: 'button', class: 'knopf knopf--klein', title: 'Als Titelbild der Albumkarte verwenden', onclick: () => albumTitel(album.id, `${t.id}/klein/${f.datei}`, f._lokal.text) }, '★') : null))));
     });
-    const datei = h('input', { type: 'file', multiple: true, accept: 'image/jpeg,image/png,image/tiff,image/bmp', onchange: (e) => hochladen(album, t, [...e.target.files], textVorgabe.value) });
+    const datei = h('input', { type: 'file', multiple: true, accept: 'image/jpeg,image/png,image/tiff,image/bmp', onchange: (e) => hochladen(album, t, [...e.target.files], textVorgabe.value, urheberVorgabe.value) });
     const ablage = h('label', { class: 'ablage', ondragover: (e) => { e.preventDefault(); ablage.classList.add('drueber'); }, ondragleave: () => ablage.classList.remove('drueber'),
-      ondrop: (e) => { e.preventDefault(); ablage.classList.remove('drueber'); hochladen(album, t, [...e.dataTransfer.files], textVorgabe.value); } },
+      ondrop: (e) => { e.preventDefault(); ablage.classList.remove('drueber'); hochladen(album, t, [...e.dataTransfer.files], textVorgabe.value, urheberVorgabe.value); } },
       'Fotos hierher ziehen oder zum Auswählen klicken (JPG, PNG)', datei);
     return h('section', { class: 'themen-abschnitt' }, h('h2', { text: `${t.name} (${t.fotos.filter((f) => !f._lokal.weg).length})` }),
       t.fotos.length ? raster : h('p', { class: 'leer' }, 'Noch keine Fotos.'),
       h('div', { class: 'feld' }, h('label', {}, 'Bildtext für neue Fotos'), textVorgabe),
+      h('div', { class: 'feld' }, h('label', {}, 'Copyright für neue Fotos (optional)'), urheberVorgabe,
+        h('p', { class: 'hilfe' }, 'Nur für Fotos, die nicht von dir sind. Der Text erscheint klein unten rechts auf dem Foto. Leer lassen bei eigenen Fotos.')),
       ablage);
   }
 
-  async function hochladen(album, t, dateien, text) {
+  async function hochladen(album, t, dateien, text, urheber = '') {
     dateien = dateien.filter((d) => /\.(jpe?g|png|tiff?|bmp)$/i.test(d.name));
     if (!dateien.length) { toast('Bitte JPG- oder PNG-Dateien wählen. HEIC bitte vorher als JPG exportieren.', true); return; }
     let n = 0;
     for (const d of dateien) {
       n++; status(`Verarbeite Foto ${n} von ${dateien.length}: ${d.name} …`);
       try {
-        const erg = await api('POST', `/api/foto?album=${album.id}&thema=${t.id}&dateiname=${encodeURIComponent(d.name)}&text=${encodeURIComponent(text)}`, d, true);
+        const erg = await api('POST', `/api/foto?album=${album.id}&thema=${t.id}&dateiname=${encodeURIComponent(d.name)}&text=${encodeURIComponent(text)}&copyright=${encodeURIComponent(urheber)}`, d, true);
         for (const f of erg.fotos) if (!t.fotos.some((x) => x.datei === f.datei)) t.fotos.push(f);
       } catch (e) { toast(`${d.name}: ${e.message}`, true); }
     }
     status(`${n} Foto(s) verarbeitet`); toast('Fotos hochgeladen. Sie sind sofort in der Vorschau. Ändere Texte und Reihenfolge nach Belieben und klicke dann auf „Speichern“.');
     vorschauNeu();
     fotosZeichnen();
+  }
+
+  async function freischalten(id) {
+    try {
+      const inhalt = await api('GET', '/api/inhalt/fotos');
+      const a = inhalt.alben.find((x) => x.id === id);
+      a.kommend = false;
+      if (!a.themen || !a.themen.length) a.themen = [{ id: 'fotos', name: 'Fotos', text: '' }];
+      a.seitenBeschreibung = a.seitenBeschreibung || `Fotos: ${a.titel}`;
+      await api('PUT', '/api/inhalt/fotos', inhalt);
+      zustand.fotoAlbum = id; toast(`„${a.titel}“ hat jetzt eine eigene Seite. Du kannst Fotos hochladen.`);
+      await fotosAnsicht();
+    } catch (e) { toast(e.message, true); }
   }
 
   async function albumTitel(albumId, wert, text) {
@@ -361,7 +385,7 @@
   async function fotosSpeichern() {
     for (const a of zustand.fotoAlben) for (const t of a.themen) {
       if (!t._dirty) continue;
-      const liste = t.fotos.filter((f) => !f._lokal.weg).map((f) => ({ datei: f.datei, text: f._lokal.text }));
+      const liste = t.fotos.filter((f) => !f._lokal.weg).map((f) => ({ datei: f.datei, text: f._lokal.text, c: f._lokal.c }));
       const erg = await api('PUT', `/api/fotos/${a.id}/${t.id}`, { fotos: liste });
       t.fotos = erg.fotos;
     }

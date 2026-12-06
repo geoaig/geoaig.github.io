@@ -45,7 +45,7 @@
 
   // Foto-Galerien: Daten kommen aus assets/fotos/<album>/album.js (vom Foto-Skript erzeugt)
   var alben = window.GALERIE || {};
-  var leuchtkasten = null, lkBild, lkText, aktuelleListe = [], aktuellerIndex = 0, zuletztFokus = null;
+  var leuchtkasten = null, lkBild, lkC, lkText, aktuelleListe = [], aktuellerIndex = 0, zuletztFokus = null;
 
   function leuchtkastenBauen() {
     leuchtkasten = document.createElement('div');
@@ -54,12 +54,13 @@
     leuchtkasten.setAttribute('aria-modal', 'true');
     leuchtkasten.setAttribute('aria-label', 'Fotoansicht');
     leuchtkasten.innerHTML =
-      '<figure><img alt=""><figcaption></figcaption></figure>' +
+      '<figure><div class="lk-bild"><img alt=""><span class="foto-c" hidden></span></div><figcaption></figcaption></figure>' +
       '<button class="lk-knopf lk-zu" type="button" aria-label="Schließen">×</button>' +
       '<button class="lk-knopf lk-zurueck" type="button" aria-label="Vorheriges Foto">‹</button>' +
       '<button class="lk-knopf lk-vor" type="button" aria-label="Nächstes Foto">›</button>';
     document.body.appendChild(leuchtkasten);
     lkBild = leuchtkasten.querySelector('img');
+    lkC = leuchtkasten.querySelector('.foto-c');
     lkText = leuchtkasten.querySelector('figcaption');
     leuchtkasten.querySelector('.lk-zu').addEventListener('click', schliessen);
     leuchtkasten.querySelector('.lk-zurueck').addEventListener('click', function () { zeigen(aktuellerIndex - 1); });
@@ -79,6 +80,8 @@
     var f = aktuelleListe[aktuellerIndex];
     lkBild.src = f.gross;
     lkBild.alt = f.text || '';
+    lkC.textContent = f.c || '';
+    lkC.hidden = !f.c;
     lkText.textContent = (f.text ? f.text + ' · ' : '') + (aktuellerIndex + 1) + ' / ' + n;
   }
 
@@ -117,7 +120,7 @@
       return;
     }
     var liste = album.fotos.map(function (f) {
-      return { gross: basis + f.datei, klein: basis + 'klein/' + f.datei, text: f.text || thema, b: f.b, h: f.h };
+      return { gross: basis + f.datei, klein: basis + 'klein/' + f.datei, text: f.text || thema, c: f.c || '', b: f.b, h: f.h };
     });
     liste.forEach(function (f) {
       alleFotos.push(f);
@@ -131,6 +134,12 @@
       img.loading = 'lazy';
       img.decoding = 'async';
       b.appendChild(img);
+      if (f.c) {
+        var c = document.createElement('span');
+        c.className = 'foto-c';
+        c.textContent = f.c;
+        b.appendChild(c);
+      }
       b.addEventListener('click', function () { oeffnen(alleFotos, nr); });
       ziel.appendChild(b);
     });

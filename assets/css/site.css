@@ -125,7 +125,7 @@ a.kachel:hover{border-color:var(--geoaig-blue);transform:translateY(-2px);color:
 .album-kopf{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px}
 .album-kopf p{margin:0;color:#3a4566}
 .galerie{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));margin-top:20px}
-.galerie button{all:unset;cursor:zoom-in;display:block;border-radius:var(--geoaig-radius-sm);overflow:hidden;aspect-ratio:4/3;background:var(--geoaig-tint)}
+.galerie button{all:unset;cursor:zoom-in;display:block;position:relative;border-radius:var(--geoaig-radius-sm);overflow:hidden;aspect-ratio:4/3;background:var(--geoaig-tint)}
 .galerie button:focus-visible{outline:3px solid var(--geoaig-blue);outline-offset:3px}
 .galerie img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
 .galerie button:hover img{transform:scale(1.04)}
@@ -136,6 +136,9 @@ a.kachel:hover{border-color:var(--geoaig-blue);transform:translateY(-2px);color:
 .leuchtkasten.offen{display:flex}
 .leuchtkasten figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:12px;max-width:100%;max-height:100%}
 .leuchtkasten img{max-width:100%;max-height:calc(100vh - 140px);border-radius:var(--geoaig-radius-sm);object-fit:contain}
+.lk-bild{position:relative;display:flex;max-width:100%;max-height:100%}
+.foto-c{position:absolute;right:6px;bottom:6px;max-width:calc(100% - 12px);padding:2px 7px;border-radius:6px;background:rgba(16,27,61,.66);color:#fff;font:600 11px/1.35 var(--geoaig-font);pointer-events:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lk-bild .foto-c{font-size:12.5px;right:10px;bottom:10px}
 .leuchtkasten figcaption{color:#C9D8F5;font-weight:600;text-align:center}
 .lk-knopf{position:absolute;background:rgba(255,255,255,.1);color:#fff;border:0;width:48px;height:48px;border-radius:50%;font:900 24px/1 var(--geoaig-font);cursor:pointer;display:grid;place-items:center}
 .lk-knopf:hover{background:rgba(255,255,255,.22)}
@@ -197,6 +200,10 @@ a.album-karte:hover{border-color:var(--geoaig-blue);transform:translateY(-2px);c
 
 /* ---------- Startseite: Banner mit Foto ---------- */
 .buehne--foto{padding:0;display:flex;align-items:center;min-height:clamp(460px,72vh,700px)}
+.buehne-bild{position:absolute;inset:0}
+.buehne-bild .foto-c{z-index:2;right:14px;bottom:12px;font-size:12px}
+.album-bild{position:relative;display:block}
+.album-bild img{display:block}
 .buehne-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 50%}
 .buehne--foto::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,27,61,0) 0%,rgba(16,27,61,0) 38%,rgba(16,27,61,.72) 62%,rgba(16,27,61,.9) 100%)}
 .buehne--foto .huelle{position:relative;z-index:1;width:100%;display:flex;justify-content:flex-end}
@@ -204,6 +211,7 @@ a.album-karte:hover{border-color:var(--geoaig-blue);transform:translateY(-2px);c
 .buehne--foto h1{text-shadow:0 2px 18px rgba(16,27,61,.45)}
 @media (max-width:860px){
   .buehne--foto{display:block;min-height:0}
+  .buehne-bild{position:relative;inset:auto}
   .buehne-foto{position:static;aspect-ratio:3/2;height:auto;object-position:center}
   .buehne--foto::after{display:none}
   .buehne--foto .huelle{display:block}

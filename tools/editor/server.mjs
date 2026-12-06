@@ -114,7 +114,7 @@ async function fotosSpeichern(album, thema, body) {
   for (const f of body.fotos) {
     const o = vorhanden.get(f?.datei);
     if (!o) throw new Fehler('Unbekanntes Foto: ' + f?.datei);
-    neu.push({ ...o, text: String(f.text ?? '').slice(0, 300) });
+    neu.push({ ...o, text: String(f.text ?? '').slice(0, 300), c: String(f.c ?? o.c ?? '').slice(0, 200) });
   }
   const bleiben = new Set(neu.map((f) => f.datei));
   const ordner = albumPfad(WURZEL, name);
@@ -156,10 +156,11 @@ async function fotoHochladen(req, url) {
   const album = url.searchParams.get('album'), thema = url.searchParams.get('thema');
   const name = pruefeAlbumThema(album, thema);
   const text = String(url.searchParams.get('text') || '').slice(0, 300);
+  const c = String(url.searchParams.get('copyright') || '').slice(0, 200);
   return nacheinander(async () => {
     const r = await fotoVerarbeiten(req, url, { album: name });
     const liste = leseAlbum(WURZEL, name);
-    liste.push({ datei: r.datei, text, b: r.b, h: r.h });
+    liste.push({ datei: r.datei, text, c, b: r.b, h: r.h });
     schreibeAlbum(WURZEL, name, liste);
     bauen();
     return { fotos: liste };
