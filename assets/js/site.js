@@ -18,6 +18,21 @@
     el.textContent = new Date().getFullYear();
   });
 
+  // Abgelaufene Termine ausblenden (data-bis = letzter Tag, JJJJ-MM-TT)
+  document.querySelectorAll('[data-termine]').forEach(function (liste) {
+    var d = new Date();
+    var heute = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+    var offen = 0;
+    liste.querySelectorAll('li[data-bis]').forEach(function (li) {
+      if (li.getAttribute('data-bis') < heute) li.hidden = true; else offen++;
+    });
+    if (!offen) {
+      var p = document.createElement('p');
+      p.textContent = liste.getAttribute('data-leer') || '';
+      liste.replaceWith(p);
+    }
+  });
+
   // E-Mail-Adresse erst im Browser zusammensetzen (Schutz vor Adress-Sammlern)
   document.querySelectorAll('[data-mail-name][data-mail-domain]').forEach(function (el) {
     var adresse = el.getAttribute('data-mail-name') + '@' + el.getAttribute('data-mail-domain');
@@ -83,8 +98,12 @@
     if (zuletztFokus) zuletztFokus.focus();
   }
 
+  // Alle Fotos der Seite bilden eine gemeinsame Liste: im Großbild blätterst du durch alle Themen
+  var alleFotos = [];
+
   document.querySelectorAll('[data-album]').forEach(function (ziel) {
     var name = ziel.getAttribute('data-album');
+    var thema = (ziel.getAttribute('aria-label') || '').replace(/^Fotos:\s*/, '');
     var album = alben[name];
     var basis = ziel.getAttribute('data-pfad') || '';
     if (!album || !album.fotos || !album.fotos.length) {
@@ -98,9 +117,11 @@
       return;
     }
     var liste = album.fotos.map(function (f) {
-      return { gross: basis + f.datei, klein: basis + 'klein/' + f.datei, text: f.text, b: f.b, h: f.h };
+      return { gross: basis + f.datei, klein: basis + 'klein/' + f.datei, text: f.text || thema, b: f.b, h: f.h };
     });
-    liste.forEach(function (f, i) {
+    liste.forEach(function (f) {
+      alleFotos.push(f);
+      var nr = alleFotos.length - 1;
       var b = document.createElement('button');
       b.type = 'button';
       b.setAttribute('aria-label', 'Foto vergrößern' + (f.text ? ': ' + f.text : ''));
@@ -110,7 +131,7 @@
       img.loading = 'lazy';
       img.decoding = 'async';
       b.appendChild(img);
-      b.addEventListener('click', function () { oeffnen(liste, i); });
+      b.addEventListener('click', function () { oeffnen(alleFotos, nr); });
       ziel.appendChild(b);
     });
   });

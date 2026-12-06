@@ -1,0 +1,12 @@
+{
+  "beschreibung": "So erreichst du Georg Aigner.",
+  "buehne": { "zeile": "Kontakt", "titel": "Schreib mir", "text": "Fragen zu einem Foto, zum Chor oder zu einem Projekt? Ich freu mich über deine Nachricht." },
+  "mailTitel": "Per E-Mail",
+  "mailName": "post",
+  "mailDomain": "georgaigner.net",
+  "mailText": "Ich antworte meistens innerhalb weniger Tage. Was mit deiner Nachricht passiert, steht in der [Datenschutzerklärung](/datenschutz/).",
+  "netzTitel": "Im Netz",
+  "links": [
+    { "symbol": "kamera", "text": "Instagram: gim.lin", "url": "https://www.instagram.com/gim.lin/" }
+  ]
+}

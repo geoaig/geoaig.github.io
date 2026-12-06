@@ -1,0 +1,21 @@
+{
+  "beschreibung": "Offenlegung gemäß § 25 Mediengesetz.",
+  "buehne": { "zeile": "Rechtliches", "titel": "Offenlegung", "text": "Angaben gemäß § 25 Mediengesetz (Österreich)." },
+  "abschnitte": [
+    { "titel": "Medieninhaber", "daten": [
+      { "label": "Name", "text": "Georg Aigner" },
+      { "label": "Wohnort", "text": "Graz, Österreich" },
+      { "label": "Kontakt", "text": "siehe [Kontakt](/kontakt/)" }
+    ] },
+    { "titel": "Grundlegende Richtung", "absaetze": [
+      "Private Website von Georg Aigner mit persönlichen Informationen, Fotos, Beiträgen über Musik und Chor sowie über eigene IT-Projekte. Die Website verfolgt keine kommerziellen Zwecke und dient nicht der Beeinflussung der öffentlichen Meinung."
+    ] },
+    { "titel": "Urheberrecht", "absaetze": [
+      "Texte und Fotos auf dieser Website stammen, wenn nicht anders angegeben, von mir und sind urheberrechtlich geschützt. Eine Verwendung ist nur nach Rücksprache erlaubt. Die Schrift Nunito steht unter der SIL Open Font License."
+    ] },
+    { "titel": "Links zu anderen Websites", "absaetze": [
+      "Für Inhalte verlinkter externer Seiten sind ausschließlich deren Betreiber verantwortlich. Zum Zeitpunkt der Verlinkung waren keine rechtswidrigen Inhalte erkennbar. Sollte mir ein Problem bekannt werden, entferne ich den Link."
+    ] }
+  ],
+  "stand": ""
+}

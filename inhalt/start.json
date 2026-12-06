@@ -1,0 +1,76 @@
+{
+  "beschreibung": "Persönliche Seite von Georg Aigner: Fotos von Reisen wie Grönland, Musik und Chor, IT-Projekte.",
+  "buehne": {
+    "zeile": "georgaigner.net",
+    "titel": "Servus, ich bin Georg.",
+    "text": "Schön, dass du da bist. Hier findest du alles rund um mich: Fotos von meinen Reisen, Musik und Chor und die IT-Projekte, an denen ich in meiner Freizeit baue.",
+    "knopf1": {
+      "text": "Fotos ansehen",
+      "href": "/fotos/"
+    },
+    "knopf2": {
+      "text": "Schreib mir",
+      "href": "/kontakt/"
+    },
+    "bild": {
+      "src": "/assets/fotos/start/banner-groenland.jpg",
+      "klein": "/assets/fotos/start/klein/banner-groenland.jpg",
+      "b": 2000,
+      "h": 1333
+    },
+    "bildAlt": "Ich sitze auf einem Felsen und schaue auf einen Eisberg in der Salmon Bay in Grönland.."
+  },
+  "erwartetTitel": "Was dich hier erwartet",
+  "kacheln": [
+    {
+      "symbol": "kamera",
+      "titel": "Fotos",
+      "text": "Landschaften, Eis und Licht. Den Anfang macht Grönland.",
+      "mehr": "Zu den Fotos →",
+      "href": "/fotos/"
+    },
+    {
+      "symbol": "note",
+      "titel": "Musik & Chor",
+      "text": "Warum ich singe, wo ich singe und was als Nächstes ansteht.",
+      "mehr": "Zur Musik →",
+      "href": "/musik/"
+    },
+    {
+      "symbol": "code",
+      "titel": "IT",
+      "text": "Kleine Werkzeuge und Apps unter dem Namen GeoaiG, gebaut für den eigenen Alltag.",
+      "mehr": "Zu den Projekten →",
+      "href": "/it/"
+    }
+  ],
+  "ueberTitel": "Über mich",
+  "ueber": [
+    "Ursprünglich komme ich aus der Elektronik und Nachrichtentechnik. Programmieren habe ich am C64 mit Basic gelernt, und in Turbo Pascal habe ich die Steuerung der Lichtshow für „Wetten, dass..?“ geschrieben.",
+    "Ein paar Jahre im Sozialbereich haben mich daran erinnert, was wirklich wichtig ist. Danach war ich viele Jahre im Support, in der Software-Standardisierung und in Kundenprojekten tätig. Heute arbeite ich im Produktmanagement.",
+    "Neben der Familie waren mir Fotografie und Musik immer besonders wichtig. Diese Seite ist der Ort, an dem das alles zusammenkommt."
+  ],
+  "kurzTitel": "Kurz gesagt",
+  "kurz": [
+    {
+      "label": "Zuhause",
+      "text": "Graz"
+    },
+    {
+      "label": "Beruf",
+      "text": "Produktmanagement"
+    },
+    {
+      "label": "Unterwegs",
+      "text": "Grönland, mit der Familie gern in Italien"
+    },
+    {
+      "label": "Musik",
+      "text": "St. Martin Chor"
+    },
+    {
+      "label": "IT",
+      "text": "Seit dem C64, heute Windows- und Android-Apps"
+    }
+  ]
+}

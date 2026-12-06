@@ -3,64 +3,61 @@
 Persönliche Website von Georg Aigner. Statisches HTML, CSS und JavaScript, gehostet auf GitHub Pages.
 Keine Cookies, kein Tracking, keine externen Dienste. Die Schrift wird lokal ausgeliefert.
 
+## Inhalte ändern: der Editor
+
+Doppelklick auf **`Editor starten.cmd`** (Node.js muss installiert sein). Es öffnet sich
+http://127.0.0.1:8090 im Browser, nur von diesem Rechner aus erreichbar.
+
+- **Seiten** (Start, Fotos & Alben, Musik & Chor, IT, Kontakt, Rechtliches): Texte, Kacheln, Termine, Projekte
+  als Formular bearbeiten. Mit „Speichern“ werden die Seiten neu erzeugt und rechts in der Vorschau gezeigt.
+- **Fotos verwalten**: Fotos per Drag & Drop hochladen (werden automatisch gedreht, verkleinert und von allen
+  Metadaten wie GPS und Kamera befreit), Bildtexte ändern, Reihenfolge festlegen, löschen, Albumtitelbild wählen.
+  Neue Alben und Themen legst du unter „Fotos & Alben“ an.
+- **Veröffentlichen**: zeigt, was sich geändert hat, prüft auf Privates (E-Mail-Adressen im Klartext, IP-Adressen
+  aus dem Heimnetz) und lädt nach deiner Bestätigung zu GitHub hoch. Ein bis zwei Minuten später ist es online.
+
+Termine auf der Musik-Seite verschwinden von selbst am Tag nach dem letzten Datum.
+Auszeichnung in Texten: `[Linktext](https://adresse)` und `**fett**`.
+
 ## Aufbau
 
 ```
-index.html              Start / Über mich
-fotos/                  Fotos (Alben)
-musik/                  Musik & Chor
-it/                     IT-Projekte
-kontakt/                Kontakt
-offenlegung/            Offenlegung nach § 25 MedienG
-datenschutz/            Datenschutzerklärung
-404.html                Fehlerseite
+inhalt/*.json           alle Texte (hier steht die Wahrheit, die HTML-Seiten werden daraus erzeugt)
+index.html, fotos/, musik/, it/, kontakt/, offenlegung/, datenschutz/, 404.html
+                        ERZEUGTE Seiten, nicht von Hand ändern (Hinweis steht im Quelltext)
 assets/css/site.css     Layout auf Basis der GeoaiG-Tokens
-assets/js/site.js       Menü, E-Mail-Schutz, Galerie
+assets/js/site.js       Menü, E-Mail-Schutz, Termine, Galerie
 assets/marke/           Logo, Schrift (Nunito, OFL) und Tokens aus dem GeoaiG-Branding
 assets/icons/           App-Icons der IT-Projekte
-assets/fotos/<album>/   vorbereitete Fotos und album.js
-tools/                  Foto-Skript und lokale Vorschau
+assets/fotos/<album>/<thema>/   vorbereitete Fotos und album.js (Fotoliste)
+tools/bauen.mjs         erzeugt die Seiten aus inhalt/   (node tools/bauen.mjs)
+tools/editor/           der Editor (Server + Oberfläche, ohne Abhängigkeiten)
+tools/Foto-Verarbeiten.ps1   ein Foto vorbereiten (vom Editor benutzt)
+tools/Fotos-Vorbereiten.ps1  ganzen Ordner als Album vorbereiten (von Hand)
+tools/vorschau.mjs      nur die Vorschau ohne Editor
 CNAME                   eigene Domain für GitHub Pages
 ```
 
-Kopf und Fußzeile stehen in jeder Seite. Bei Änderungen an der Navigation alle Seiten anpassen.
+Navigation, Kopf und Fußzeile stehen in `tools/bauen.mjs`. Änderungen daran: Datei anpassen und
+`node tools/bauen.mjs` ausführen, dann sind alle Seiten aktuell.
 
-## Lokale Vorschau
+## Fotos von Hand
 
-```powershell
-node tools/vorschau.mjs
-```
-
-Dann http://localhost:8080 öffnen.
-
-## Fotos hinzufügen
-
-Originale bleiben außerhalb des Repositorys (oder im ausgeschlossenen Ordner `fotos-original/`).
-
-Aufbau: `/fotos/` ist die Übersicht (eine Karte je Reiseziel), jedes Reiseziel hat eine eigene
-Seite wie `/fotos/groenland/` mit Abschnitten je Thema. Die Fotos liegen in
-`assets/fotos/<reiseziel>/<thema>/`.
+Wenn du ohne Editor arbeiten willst: Originale bleiben außerhalb des Repositorys (oder im ausgeschlossenen
+Ordner `fotos-original/`).
 
 ```powershell
 .\tools\Fotos-Vorbereiten.ps1 -Quelle "D:\Bilder\Auswahl\Nuuk" -Album groenland/nuuk -Text "Nuuk"
 ```
 
-Das Skript dreht die Bilder richtig, verkleinert sie (2000 px groß, 640 px Vorschau), entfernt alle
-Metadaten inklusive GPS, prüft das Ergebnis und schreibt `album.js`. Das Album wird dabei komplett
-neu erzeugt, es enthält danach genau die Fotos aus dem Quellordner.
-Bildunterschrift: `-Text`, sonst der Dateiname (`Eisberg_bei_Ilulissat.jpg` → „Eisberg bei Ilulissat“);
-Kamera-Dateinamen wie `GGA04148.jpg` bleiben ohne Text. Änderbar in `album.js`.
-HEIC-Dateien vorher als JPG exportieren.
+Das Skript dreht die Bilder, verkleinert sie (2000 px groß, 640 px Vorschau), entfernt alle Metadaten
+inklusive GPS, prüft das Ergebnis und schreibt `album.js`. Das Album wird dabei komplett neu erzeugt.
+HEIC-Dateien vorher als JPG exportieren. Das Thema muss vorher im Editor unter „Fotos & Alben“ angelegt sein.
 
-Neues Thema: in der Seite des Reiseziels einen `<section class="thema">` mit
-`data-album="<reiseziel>/<thema>"` und `<script src="/assets/fotos/<reiseziel>/<thema>/album.js">`
-ergänzen (Vorlage: `fotos/groenland/index.html`), plus einen Eintrag in der Themen-Leiste.
+## Regeln für das öffentliche Repository
 
-Neues Reiseziel (z. B. Graz, Caorle): `fotos/groenland/` als Vorlage kopieren und in
-`fotos/index.html` die Karte von „Folgt“ auf einen Link mit Titelbild umstellen.
-
-## Vor dem Veröffentlichen
-
-- Alle Platzhalter (`class="todo"`, gestrichelt umrandet) ersetzen.
-- Den Entwurfs-Hinweis (`entwurf-hinweis`) aus allen Seiten entfernen.
-- Keine privaten Daten, Passwörter oder Infos zum Heimnetz einchecken.
+- Keine privaten Daten, Passwörter, Zugangsdaten oder Infos zum Heimnetz einchecken. Private Notizen gehören
+  in den ausgeschlossenen Ordner `_privat/`.
+- E-Mail-Adressen nie im Klartext in Texte schreiben (der Editor weist darauf hin), sondern im Kontaktformular
+  „Name vor dem @“ und „Domain“ getrennt eintragen.
+- Fotos nur über den Editor oder die Foto-Skripte einfügen, damit GPS- und Kameradaten entfernt werden.

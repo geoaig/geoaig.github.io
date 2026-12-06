@@ -1,0 +1,33 @@
+{
+  "beschreibung": "Fotos von Georg Aigner, unter anderem aus Grönland.",
+  "buehne": { "zeile": "Fotos", "titel": "Draußen unterwegs", "text": "Bilder von meinen Reisen und von daheim. Such dir ein Album aus." },
+  "albenTitel": "Alben",
+  "hinweis": "Alle Fotos sind von mir. Bitte frag kurz nach, bevor du sie anderswo verwendest.",
+  "alben": [
+    {
+      "id": "groenland",
+      "titel": "Grönland",
+      "untertitel": "August 2026 · Nuuk, Diskobucht, Ilulissat",
+      "kommend": false,
+      "titelbild": "icefjord/klein/gga06950.jpg",
+      "titelbildAlt": "Eisberg im Ilulissat-Eisfjord",
+      "seitenBeschreibung": "Fotos aus Grönland, August 2026: Nuuk, Wale, Diskobucht, Ilulissat, Eisfjord, Eqi-Gletscher und Nordlichter.",
+      "zeile": "August 2026",
+      "einleitung": "Gut zwei Wochen zwischen Eisbergen, Walen und bunten Häusern. Klick auf ein Foto, um es groß zu sehen; mit den Pfeiltasten blätterst du weiter.",
+      "themen": [
+        { "id": "nuuk", "name": "Nuuk", "text": "Grönlands Hauptstadt: bunte Häuser vor rauen Bergen." },
+        { "id": "wale", "name": "Wale", "text": "Buckelwale beim Abtauchen und beim Atmen, direkt vom Boot aus." },
+        { "id": "qasigiannguit", "name": "Qasigiannguit", "text": "Ein kleiner Ort an der Diskobucht, mit tief hängenden Wolken." },
+        { "id": "schlittenhunde", "name": "Schlittenhunde", "text": "Grönlandhunde, Welpen inklusive." },
+        { "id": "ilulissat", "name": "Ilulissat", "text": "Die Stadt am Eisfjord, wo Häuser und Eisberge nebeneinander stehen." },
+        { "id": "eisberge", "name": "Eisberge", "text": "Vom Boot aus, im Abendlicht." },
+        { "id": "icefjord", "name": "Eisfjord", "text": "Der Ilulissat-Eisfjord, UNESCO-Welterbe." },
+        { "id": "eqi", "name": "Eqi-Gletscher", "text": "Eine Gletscherfront, an der immer wieder Eis abbricht und ins Wasser stürzt." },
+        { "id": "oqaatsut", "name": "Oqaatsut", "text": "Ein Dorf nördlich von Ilulissat: Fels, Meer und ein paar bunte Häuser." },
+        { "id": "nordlichter", "name": "Nordlichter", "text": "Zum Abschluss tanzende Polarlichter über der Stadt." }
+      ]
+    },
+    { "id": "graz", "titel": "Graz", "untertitel": "daheim", "kommend": true },
+    { "id": "caorle", "titel": "Caorle", "untertitel": "an der Adria", "kommend": true }
+  ]
+}

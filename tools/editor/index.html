@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="token" content="__TOKEN__">
+  <meta name="vorschau" content="__VORSCHAU__">
+  <title>Editor · georgaigner.net</title>
+  <link rel="icon" href="/site/assets/marke/logo/geoaig-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/editor.css">
+</head>
+<body>
+  <header class="kopf">
+    <img src="/site/assets/marke/logo/geoaig-wordmark-dark.svg" alt="GeoaiG" width="110" height="26">
+    <span class="kopf-titel">Editor für georgaigner.net</span>
+    <span class="platz"></span>
+    <span id="status" class="status" role="status" aria-live="polite"></span>
+    <button id="knopf-vorschau-an" class="knopf knopf--hell" type="button" aria-pressed="true">Vorschau</button>
+    <a id="knopf-vorschau-neu" class="knopf knopf--hell" href="#" target="_blank" rel="noopener">Seite öffnen ↗</a>
+    <button id="knopf-speichern" class="knopf knopf--haupt" type="button" disabled>Speichern</button>
+  </header>
+  <div class="rahmen" id="rahmen">
+    <nav class="seitenleiste" id="nav" aria-label="Bereiche"></nav>
+    <main class="inhalt" id="inhalt" tabindex="-1"></main>
+    <aside class="vorschau" id="vorschau" aria-label="Vorschau">
+      <iframe id="vorschau-rahmen" title="Vorschau der Website" src="about:blank"></iframe>
+    </aside>
+  </div>
+  <div id="meldungen" class="meldungen" aria-live="polite"></div>
+  <script src="/editor.js"></script>
+</body>
+</html>

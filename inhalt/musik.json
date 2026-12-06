@@ -1,0 +1,37 @@
+{
+  "beschreibung": "Musik und Chorgesang: Georg Aigner über seinen Chor und kommende Auftritte.",
+  "buehne": {
+    "zeile": "Musik & Chor",
+    "titel": "Gemeinsam klingt’s besser",
+    "text": "Singen ist für mich der beste Ausgleich zum Bildschirm. Hier erzähle ich, wo ich singe und wann man uns hören kann."
+  },
+  "abschnitte": [
+    {
+      "titel": "Mein Chor",
+      "absaetze": [
+        "Ich singe im St. Martin Chor in Graz. Musik war mir neben Familie und Fotografie immer besonders wichtig, und im Chor wird daraus etwas Gemeinsames.",
+        "Die Webseite des Chors ist in Vorbereitung. Sobald sie online ist, findest du hier den Link."
+      ]
+    },
+    {
+      "titel": "Musik und Technik",
+      "absaetze": [
+        "Weil Noten nicht immer im richtigen Format daherkommen, habe ich mir einen eigenen [Notenkonverter](/it/#notenkonverter) gebaut. Er macht aus capella-, MuseScore- und MIDI-Dateien etwas, das man in Sibelius weiterverwenden kann."
+      ]
+    }
+  ],
+  "termineTitel": "Nächste Auftritte",
+  "termineLeer": "Aktuell stehen keine Auftritte fest. Schau bald wieder vorbei.",
+  "termine": [
+    {
+      "von": "2026-12-10",
+      "bis": "2026-12-11",
+      "text": "Konzert in der Schlosskirche St. Martin, Graz"
+    },
+    {
+      "von": "2027-04-26",
+      "bis": "",
+      "text": "Konzert im Minoritensaal, Graz"
+    }
+  ]
+}
