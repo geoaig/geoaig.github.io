@@ -13,7 +13,7 @@
       "titel": "Grönland",
       "untertitel": "August 2026 · Nuuk, Diskobucht, Ilulissat",
       "kommend": false,
-      "titelbildAlt": "Eisberg im Ilulissat-Eisfjord",
+      "titelbildAlt": "Eisberg mit Segelbooten im Ilulissat-Eisfjord",
       "seitenBeschreibung": "Fotos aus Grönland, August 2026: Nuuk, Wale, Diskobucht, Ilulissat, Eisfjord, Eqi-Gletscher und Nordlichter.",
       "zeile": "August 2026",
       "einleitung": "Gut zwei Wochen zwischen Eisbergen, Walen und bunten Häusern. Klick auf ein Foto, um es groß zu sehen; mit den Pfeiltasten blätterst du weiter.",
@@ -73,7 +73,8 @@
           "name": "Sonnenuntergänge",
           "text": "Sonnenuntergänge mit Eisbergen"
         }
-      ]
+      ],
+      "titelbild": "eisberge/klein/gga04864.jpg"
     },
     {
       "id": "graz",
@@ -96,10 +97,14 @@
         {
           "id": "fotos",
           "name": "Fotos",
-          "text": ""
+          "text": "kurzer Fotowalk durch Kopenhagen"
         }
       ],
-      "seitenBeschreibung": "Fotos: Kopenhagen"
+      "seitenBeschreibung": "Fotos: Kopenhagen, August 2026, Nyhavn, Kaserne, altes Schiff, Kanal, königliche Garde",
+      "titelbild": "fotos/klein/gga03410.jpg",
+      "titelbildAlt": "Nyhavn in Kopenhagen",
+      "einleitung": "Auf dem Weg nach Grönland war ein Zwischenstop in Kopenhagen notwendig, der zu einem kurzen Fotospaziergang genutzt wurde.",
+      "zeile": "August 2026"
     }
   ]
 }
