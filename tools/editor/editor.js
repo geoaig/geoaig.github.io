@@ -70,6 +70,17 @@
     }
   }
 
+  // Zahl der noch nicht veröffentlichten Änderungen am Knopf oben
+  async function onlineZahl() {
+    try {
+      const g = await api('GET', '/api/git');
+      const n = g.geaendert.filter((c) => !c.datei.includes('/klein/') && !/album\.js$/.test(c.datei)).length + g.voraus;
+      const z = $('#online-zahl');
+      z.hidden = !(n || g.geaendert.length);
+      z.textContent = n || '•';
+    } catch { /* Editor gerade beschäftigt */ }
+  }
+
   async function oeffne(id) {
     if (zustand.geaendert && !confirm('Du hast ungespeicherte Änderungen. Trotzdem wechseln und die Änderungen verwerfen?')) return;
     sauber();
@@ -83,6 +94,7 @@
       else if (zustand.seite.spezial === 'git') await gitAnsicht();
       else await formularAnsicht();
     } catch (e) { $('#inhalt').replaceChildren(h('div', { class: 'meldung-fehler' }, e.message)); }
+    onlineZahl();
   }
 
   // Die Vorschau liegt auf einer anderen Adresse (Port 8080), daher neu laden über src statt über contentWindow
@@ -435,7 +447,7 @@
           gruppen.seiten.length ? h('li', {}, `${gruppen.seiten.length} Seite(n) neu erzeugt`) : null,
           g.voraus ? h('li', {}, `${g.voraus} bereits gespeicherte Änderung(en), die noch nicht bei GitHub sind`) : null,
           gruppen.sonst.map((x) => h('li', {}, 'Sonstiges: ' + x))),
-        gruppen.sonst.length ? h('p', { class: 'hilfe' }, 'Unter „Sonstiges“ stehen Programmdateien der Website oder des Editors. Wenn du die nicht selbst geändert hast, sag mir Bescheid.') : null),
+        gruppen.sonst.length ? h('p', { class: 'hilfe' }, 'Unter „Sonstiges“ stehen Programmdateien der Website oder des Editors (zum Beispiel Layout oder Funktionen, die im Chat geändert wurden). Sie werden mit hochgeladen.') : null),
       h('div', { class: 'feld' }, h('label', { for: 'nachricht' }, 'Kurze Notiz zur Änderung (für dich, nicht öffentlich sichtbar)'), nachricht),
       knopf, log);
   }
@@ -450,6 +462,10 @@
       await oeffne(zustand.seite.id);
     } catch (e) { $('#inhalt').replaceChildren(h('div', { class: 'meldung-fehler' }, e.message)); }
   }
+
+  $('#knopf-online').addEventListener('click', () => oeffne('veroeffentlichen'));
+  setInterval(onlineZahl, 15000);
+  window.addEventListener('focus', onlineZahl);
 
   $('#knopf-speichern').addEventListener('click', async () => {
     if (!zustand.speichern) return;
