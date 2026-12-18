@@ -80,7 +80,15 @@
       "id": "graz",
       "titel": "Graz",
       "untertitel": "daheim",
-      "kommend": true
+      "kommend": false,
+      "themen": [
+        {
+          "id": "fotos",
+          "name": "Fotos",
+          "text": ""
+        }
+      ],
+      "seitenBeschreibung": "Fotos: Graz"
     },
     {
       "id": "caorle",

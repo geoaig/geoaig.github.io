@@ -132,20 +132,22 @@ a.kachel:hover{border-color:var(--geoaig-blue);transform:translateY(-2px);color:
 .platzhalter{border-radius:var(--geoaig-radius-sm);aspect-ratio:4/3;background:repeating-linear-gradient(135deg,var(--geoaig-tint) 0 14px,#e8eef9 14px 28px);display:grid;place-items:center;color:var(--geoaig-primary);font-weight:800;font-size:.9rem;text-align:center;padding:12px}
 
 /* Leuchtkasten */
-.leuchtkasten{position:fixed;inset:0;background:rgba(16,27,61,.94);display:none;z-index:50;align-items:center;justify-content:center;padding:56px 64px}
+.leuchtkasten{position:fixed;inset:0;background:#0B1330;display:none;z-index:50;align-items:center;justify-content:center;padding:0;touch-action:pinch-zoom;overscroll-behavior:contain}
 .leuchtkasten.offen{display:flex}
-.leuchtkasten figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:12px;max-width:100%;max-height:100%}
-.leuchtkasten img{max-width:100%;max-height:calc(100vh - 140px);border-radius:var(--geoaig-radius-sm);object-fit:contain}
-.lk-bild{position:relative;display:flex;max-width:100%;max-height:100%}
+.leuchtkasten figure{margin:0;position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.leuchtkasten img{display:block;max-width:100vw;max-height:100vh;max-height:100dvh;object-fit:contain;-webkit-user-drag:none;user-select:none}
+.lk-bild{position:relative;display:flex;max-width:100%;max-height:100%;will-change:transform}
 .foto-c{position:absolute;right:6px;bottom:6px;max-width:calc(100% - 12px);padding:2px 7px;border-radius:6px;background:rgba(16,27,61,.66);color:#fff;font:600 11px/1.35 var(--geoaig-font);pointer-events:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lk-bild .foto-c{font-size:12.5px;right:10px;bottom:10px}
-.leuchtkasten figcaption{color:#C9D8F5;font-weight:600;text-align:center}
-.lk-knopf{position:absolute;background:rgba(255,255,255,.1);color:#fff;border:0;width:48px;height:48px;border-radius:50%;font:900 24px/1 var(--geoaig-font);cursor:pointer;display:grid;place-items:center}
+.leuchtkasten figcaption{position:absolute;top:0;left:0;right:0;padding:16px 140px 36px 18px;background:linear-gradient(rgba(11,19,48,.8),rgba(11,19,48,0));color:#fff;font-weight:600;text-align:left;pointer-events:none;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.lk-knopf{position:absolute;background:rgba(11,19,48,.55);z-index:3;color:#fff;border:0;width:48px;height:48px;border-radius:50%;font:900 24px/1 var(--geoaig-font);cursor:pointer;display:grid;place-items:center}
 .lk-knopf:hover{background:rgba(255,255,255,.22)}
 .lk-zu{top:14px;right:14px}
+.lk-knopf[hidden]{display:none}
+.lk-voll{top:14px;right:70px;font-size:20px}
 .lk-zurueck{left:10px;top:50%;transform:translateY(-50%)}
 .lk-vor{right:10px;top:50%;transform:translateY(-50%)}
-@media (max-width:600px){.leuchtkasten{padding:56px 8px}.lk-zurueck,.lk-vor{top:auto;bottom:12px;transform:none}}
+@media (hover:none) and (pointer:coarse){.lk-zurueck,.lk-vor,.lk-voll{display:none}.leuchtkasten figcaption{padding-right:76px}}
 
 /* ---------- Kontakt ---------- */
 .kontakt-mail{font-size:clamp(1.2rem,3vw,1.6rem);font-weight:900;word-break:break-all}

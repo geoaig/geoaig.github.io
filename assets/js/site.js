@@ -56,6 +56,7 @@
     leuchtkasten.innerHTML =
       '<figure><div class="lk-bild"><img alt=""><span class="foto-c" hidden></span></div><figcaption></figcaption></figure>' +
       '<button class="lk-knopf lk-zu" type="button" aria-label="Schließen">×</button>' +
+      '<button class="lk-knopf lk-voll" type="button" aria-label="Vollbild" hidden>⛶</button>' +
       '<button class="lk-knopf lk-zurueck" type="button" aria-label="Vorheriges Foto">‹</button>' +
       '<button class="lk-knopf lk-vor" type="button" aria-label="Nächstes Foto">›</button>';
     document.body.appendChild(leuchtkasten);
@@ -66,12 +67,69 @@
     leuchtkasten.querySelector('.lk-zurueck').addEventListener('click', function () { zeigen(aktuellerIndex - 1); });
     leuchtkasten.querySelector('.lk-vor').addEventListener('click', function () { zeigen(aktuellerIndex + 1); });
     leuchtkasten.addEventListener('click', function (e) { if (e.target === leuchtkasten) schliessen(); });
+    var voll = leuchtkasten.querySelector('.lk-voll');
+    if (leuchtkasten.requestFullscreen) {
+      voll.hidden = false;
+      voll.addEventListener('click', function () {
+        if (document.fullscreenElement) document.exitFullscreen(); else leuchtkasten.requestFullscreen().catch(function () {});
+      });
+    }
+    wischenEinrichten(leuchtkasten);
     document.addEventListener('keydown', function (e) {
       if (!leuchtkasten.classList.contains('offen')) return;
       if (e.key === 'Escape') schliessen();
       if (e.key === 'ArrowLeft') zeigen(aktuellerIndex - 1);
       if (e.key === 'ArrowRight') zeigen(aktuellerIndex + 1);
     });
+  }
+
+  // Wischen am Handy: links/rechts blättert, nach unten schließt
+  function wischenEinrichten(el) {
+    var bild = el.querySelector('.lk-bild');
+    var x0 = 0, y0 = 0, dx = 0, dy = 0, aktiv = false, achse = '';
+    el.addEventListener('touchstart', function (e) {
+      if (e.touches.length !== 1 || (window.visualViewport && window.visualViewport.scale > 1.05)) { aktiv = false; return; }
+      aktiv = true; achse = ''; dx = dy = 0;
+      x0 = e.touches[0].clientX; y0 = e.touches[0].clientY;
+      bild.style.transition = 'none';
+    }, { passive: true });
+    el.addEventListener('touchmove', function (e) {
+      if (!aktiv) return;
+      if (e.touches.length !== 1) { aktiv = false; bild.style.transform = ''; return; }
+      dx = e.touches[0].clientX - x0; dy = e.touches[0].clientY - y0;
+      if (!achse && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) achse = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+      if (achse === 'x') bild.style.transform = 'translateX(' + dx + 'px)';
+      else if (achse === 'y' && dy > 0) bild.style.transform = 'translateY(' + dy + 'px)';
+    }, { passive: true });
+    el.addEventListener('touchend', function () {
+      if (!aktiv) return;
+      aktiv = false;
+      bild.style.transition = 'transform .18s ease-out';
+      var breit = window.innerWidth;
+      if (achse === 'x' && Math.abs(dx) > Math.min(70, breit * 0.2)) {
+        var richtung = dx < 0 ? 1 : -1;
+        bild.style.transform = 'translateX(' + (dx < 0 ? -breit : breit) + 'px)';
+        setTimeout(function () {
+          zeigen(aktuellerIndex + richtung);
+          bild.style.transition = 'none';
+          bild.style.transform = 'translateX(' + (dx < 0 ? breit : -breit) + 'px)';
+          void bild.offsetWidth;
+          bild.style.transition = 'transform .18s ease-out';
+          bild.style.transform = '';
+        }, 150);
+      } else if (achse === 'y' && dy > 110) {
+        bild.style.transform = '';
+        schliessen();
+      } else {
+        bild.style.transform = '';
+      }
+    });
+    el.addEventListener('touchcancel', function () { aktiv = false; bild.style.transform = ''; });
+  }
+
+  function nachladen(i) {
+    var n = aktuelleListe.length;
+    [i + 1, i - 1].forEach(function (k) { new Image().src = aktuelleListe[(k + n) % n].gross; });
   }
 
   function zeigen(i) {
@@ -83,6 +141,7 @@
     lkC.textContent = f.c || '';
     lkC.hidden = !f.c;
     lkText.textContent = (f.text ? f.text + ' · ' : '') + (aktuellerIndex + 1) + ' / ' + n;
+    nachladen(aktuellerIndex);
   }
 
   function oeffnen(liste, i) {
@@ -96,6 +155,7 @@
   }
 
   function schliessen() {
+    if (document.fullscreenElement) document.exitFullscreen();
     leuchtkasten.classList.remove('offen');
     document.body.style.overflow = '';
     if (zuletztFokus) zuletztFokus.focus();
