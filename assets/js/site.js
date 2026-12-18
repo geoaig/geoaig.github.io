@@ -150,6 +150,10 @@
     aktuelleListe = liste;
     zeigen(i);
     leuchtkasten.classList.add('offen');
+    // Am Handy gleich im Vollbild öffnen (der Tipp auf das Foto zählt als Erlaubnis); iPhones kennen das nicht
+    if (leuchtkasten.requestFullscreen && window.matchMedia('(pointer:coarse)').matches && !document.fullscreenElement) {
+      leuchtkasten.requestFullscreen({ navigationUI: 'hide' }).catch(function () {});
+    }
     document.body.style.overflow = 'hidden';
     leuchtkasten.querySelector('.lk-zu').focus();
   }

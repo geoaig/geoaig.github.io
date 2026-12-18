@@ -147,7 +147,7 @@ a.kachel:hover{border-color:var(--geoaig-blue);transform:translateY(-2px);color:
 .lk-voll{top:14px;right:70px;font-size:20px}
 .lk-zurueck{left:10px;top:50%;transform:translateY(-50%)}
 .lk-vor{right:10px;top:50%;transform:translateY(-50%)}
-@media (hover:none) and (pointer:coarse){.lk-zurueck,.lk-vor,.lk-voll{display:none}.leuchtkasten figcaption{padding-right:76px}}
+@media (hover:none) and (pointer:coarse){.lk-zurueck,.lk-vor{display:none}}
 
 /* ---------- Kontakt ---------- */
 .kontakt-mail{font-size:clamp(1.2rem,3vw,1.6rem);font-weight:900;word-break:break-all}
