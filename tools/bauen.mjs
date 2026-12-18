@@ -4,11 +4,20 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, rmSync, rmdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 import { schreibeAlbum, albumPfad, leseAlbum } from './lib/album.mjs';
 
 export const WURZEL = fileURLToPath(new URL('..', import.meta.url)).replace(/[\\/]+$/, '');
 const MARKE = '<!-- Diese Seite wird aus inhalt/*.json erzeugt. Nicht von Hand ändern, sondern im Editor („Editor starten.cmd“). -->';
 export const ID = /^[a-z0-9-]+$/;
+
+// Dateiname mit Versionsnummer (Hash des Inhalts): Browser, vor allem am Handy, laden geänderte Dateien sofort neu
+const mitVersion = (url) => {
+  try {
+    const hash = createHash('sha1').update(readFileSync(join(WURZEL, ...url.split('/').filter(Boolean)))).digest('hex').slice(0, 8);
+    return url + '?v=' + hash;
+  } catch { return url; }
+};
 
 // ---------------------------------------------------------------- Symbole
 const S = (inner) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
@@ -139,7 +148,7 @@ ${MARKE}
   <link rel="icon" href="/assets/marke/logo/geoaig-icon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/assets/marke/logo/geoaig-icon-180.png">
   <link rel="preload" href="/assets/marke/fonts/Nunito-Variable.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="${mitVersion('/assets/css/site.css')}">
 </head>
 <body>
   <a class="springen" href="#inhalt">Zum Inhalt springen</a>
@@ -171,7 +180,7 @@ ${inhaltHtml}
       <small>© <span data-jahr>${new Date().getFullYear()}</span> ${NAME}. ${inl(inhalt.allgemein.fusszeile)}</small>
     </div>
   </footer>
-${extraFuss}  <script src="/assets/js/site.js"></script>
+${extraFuss}  <script src="${mitVersion('/assets/js/site.js')}"></script>
 </body>
 </html>
 `);
@@ -300,7 +309,7 @@ ${fo.alben.map((a) => a.kommend
     seite({
       pfad: `fotos/${a.id}/index.html`, aktiv: 'fotos', titel: `${a.titel} · Fotos`, beschreibung: a.seitenBeschreibung || `Fotos: ${a.titel}`,
       buehne: buehne({ zeile: `<a href="/fotos/" style="color:inherit">Fotos</a>${a.zeile ? ' · ' + esc(a.zeile) : ''}`, titel: a.titel, text: a.einleitung || '' }, '', true, true),
-      extraFuss: themen.map((t) => `  <script src="/assets/fotos/${a.id}/${t.id}/album.js"></script>\n`).join(''),
+      extraFuss: themen.map((t) => `  <script src="${mitVersion(`/assets/fotos/${a.id}/${t.id}/album.js`)}"></script>\n`).join(''),
       inhaltHtml: `
     <nav class="themen-nav" aria-label="Themen">
       <div class="huelle">
