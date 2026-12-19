@@ -153,6 +153,7 @@
       ['Aufnahmezeit', zeit ? zeit[3] + '.' + zeit[2] + '.' + zeit[1] + ', ' + zeit[4] + ' Uhr' : ''],
       ['Kamera', i.kamera],
       ['Objektiv', i.objektiv],
+      ['Brennweite', i.brennweite],
       ['ISO', i.iso],
       ['Blende', i.blende],
       ['Verschlusszeit', i.verschluss],

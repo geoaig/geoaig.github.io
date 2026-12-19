@@ -45,6 +45,13 @@ function Get-Aufnahmedaten($bild) {
   }
   $objektiv = Get-ExifText $bild 0xA434
   if ($objektiv) { $info.objektiv = $objektiv }
+  # Brennweite; weicht der Kleinbildwert ab (Handy, APS-C), steht er dabei
+  $echt = Get-ExifBruch $bild 0x920A
+  $kb = if ($bild.PropertyIdList -contains 0xA405) { [int][BitConverter]::ToUInt16($bild.GetPropertyItem(0xA405).Value, 0) } else { 0 }
+  if ($echt) {
+    $info.brennweite = $echt.ToString('0.#', $de) + ' mm'
+    if ($kb -and [Math]::Abs($kb - $echt) -gt 1) { $info.brennweite += " (Kleinbild: $kb mm)" }
+  } elseif ($kb) { $info.brennweite = "$kb mm (Kleinbild)" }
   if ($bild.PropertyIdList -contains 0x8827) { $info.iso = [int][BitConverter]::ToUInt16($bild.GetPropertyItem(0x8827).Value, 0) }
   $blende = Get-ExifBruch $bild 0x829D
   if ($blende) { $info.blende = 'f/' + $blende.ToString('0.#', [Globalization.CultureInfo]::InvariantCulture) }

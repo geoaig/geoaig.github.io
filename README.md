@@ -13,7 +13,7 @@ http://127.0.0.1:8090 im Browser, nur von diesem Rechner aus erreichbar.
 - **Fotos verwalten**: Fotos per Drag & Drop hochladen (werden automatisch gedreht, verkleinert und von allen
   Metadaten wie GPS befreit), Bildtexte ändern, Reihenfolge festlegen, löschen, Albumtitelbild wählen.
   Fotos in ein anderes Thema verschiebst du durch Ziehen oder mit der rechten Maustaste (mehrere vorher anklicken).
-  Aufnahmezeit, Kamera, Objektiv, ISO, Blende, Verschlusszeit und Blitz werden beim Hochladen getrennt gemerkt und
+  Aufnahmezeit, Kamera, Objektiv, Brennweite, ISO, Blende, Verschlusszeit und Blitz werden beim Hochladen getrennt gemerkt und
   auf der Website unter „i“ angezeigt. Für ältere Fotos: „Aufnahmedaten nachtragen“ mit den Originalen.
   Neue Alben und Themen legst du unter „Fotos & Alben“ an. Alben, die noch auf „folgt“ stehen, schaltest du
   in „Fotos verwalten“ mit einem Klick frei. Für Fotos, die nicht von dir sind, gibt es ein Feld „Copyright“:

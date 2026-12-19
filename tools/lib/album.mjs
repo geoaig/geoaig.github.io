@@ -7,7 +7,7 @@ export const ALBUM_NAME = /^[a-z0-9-]+\/[a-z0-9-]+$/;
 export const DATEI_NAME = /^[a-z0-9-]+\.jpg$/;
 
 // Aufnahmedaten für die Info-Anzeige: nur diese Felder kommen in die album.js
-const INFO_FELDER = ['zeit', 'kamera', 'objektiv', 'iso', 'blende', 'verschluss', 'blitz'];
+const INFO_FELDER = ['zeit', 'kamera', 'objektiv', 'brennweite', 'iso', 'blende', 'verschluss', 'blitz'];
 export function saubereInfo(info) {
   const o = {};
   for (const k of INFO_FELDER) {

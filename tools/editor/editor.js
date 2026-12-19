@@ -318,7 +318,7 @@
     const titel = (zustand.fotosJson.alben.find((a) => a.id === album.id) || {}).titelbild || '';
     fuelle(wurzel,
       h('h1', { text: 'Fotos verwalten' }),
-      h('p', { class: 'untertitel' }, 'Fotos hochladen, Bildtexte ändern, Reihenfolge festlegen und löschen. Beim Hochladen werden die Fotos verkleinert und alle Metadaten samt GPS aus den Bilddateien entfernt. Aufnahmezeit, Kamera, Objektiv und Belichtung merkt sich der Editor getrennt und zeigt sie auf der Website unter „i“. Bitte nur Fotos ohne erkennbare Personen.'),
+      h('p', { class: 'untertitel' }, 'Fotos hochladen, Bildtexte ändern, Reihenfolge festlegen und löschen. Beim Hochladen werden die Fotos verkleinert und alle Metadaten samt GPS aus den Bilddateien entfernt. Aufnahmezeit, Kamera, Objektiv, Brennweite und Belichtung merkt sich der Editor getrennt und zeigt sie auf der Website unter „i“. Bitte nur Fotos ohne erkennbare Personen.'),
       h('p', { class: 'hilfe' }, 'In ein anderes Thema verschieben: Foto auf ein Thema ziehen, oder rechte Maustaste bzw. „⇄“. Für mehrere Fotos erst die Bilder anklicken.'),
       h('div', { class: 'feld' }, h('label', { for: 'album-wahl' }, 'Album'), wahl),
       folgt,
@@ -466,7 +466,7 @@
       ondrop: (e) => { if (istFotoZug(e)) return; e.preventDefault(); ablage.classList.remove('drueber'); nachtragen(album, [...e.dataTransfer.files]); } },
       'Originale hierher ziehen oder zum Auswählen klicken', datei);
     return h('details', { class: 'nachtragen' }, h('summary', {}, `Aufnahmedaten nachtragen (${mit} von ${alle.length} Fotos haben welche)`),
-      h('p', { class: 'hilfe' }, 'Für Fotos, die schon hochgeladen sind: Wähle die Originaldateien dieses Albums. Es werden nur Aufnahmezeit, Kamera, Objektiv, ISO, Blende, Verschlusszeit und Blitz gelesen. Die Bilder auf der Website bleiben, wie sie sind. Zugeordnet wird über den Dateinamen.'),
+      h('p', { class: 'hilfe' }, 'Für Fotos, die schon hochgeladen sind: Wähle die Originaldateien dieses Albums. Es werden nur Aufnahmezeit, Kamera, Objektiv, Brennweite, ISO, Blende, Verschlusszeit und Blitz gelesen. Die Bilder auf der Website bleiben, wie sie sind. Zugeordnet wird über den Dateinamen.'),
       ablage);
   }
 
