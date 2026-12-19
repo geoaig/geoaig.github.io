@@ -17,6 +17,46 @@ function Get-Aufnahmedatum($bild, [string]$pfad) {
   return (Get-Item -LiteralPath $pfad).LastWriteTime
 }
 
+function Get-ExifText($bild, [int]$id) {
+  if (-not ($bild.PropertyIdList -contains $id)) { return '' }
+  return ([System.Text.Encoding]::ASCII.GetString($bild.GetPropertyItem($id).Value) -split "`0")[0].Trim()
+}
+
+function Get-ExifBruch($bild, [int]$id) {
+  if (-not ($bild.PropertyIdList -contains $id)) { return $null }
+  $v = $bild.GetPropertyItem($id).Value
+  $n = [BitConverter]::ToUInt32($v, 4)
+  if ($n -eq 0) { return $null }
+  return [BitConverter]::ToUInt32($v, 0) / [double]$n
+}
+
+# Aufnahmedaten für die Info-Anzeige auf der Website. Nur diese Felder werden gelesen,
+# GPS, Seriennummern und Namen nie. Die Bilddateien selbst bleiben ohne Metadaten.
+function Get-Aufnahmedaten($bild) {
+  $de = [Globalization.CultureInfo]::GetCultureInfo('de-AT')
+  $info = [ordered]@{}
+  $d = [datetime]::MinValue
+  if ([datetime]::TryParseExact((Get-ExifText $bild 0x9003), 'yyyy:MM:dd HH:mm:ss', $null, 'None', [ref]$d)) { $info.zeit = $d.ToString('s') }
+  $hersteller = Get-ExifText $bild 0x010F
+  $modell = Get-ExifText $bild 0x0110
+  if ($modell) {
+    if ($hersteller -and -not $modell.StartsWith(($hersteller -split ' ')[0], [StringComparison]::OrdinalIgnoreCase)) { $modell = "$hersteller $modell" }
+    $info.kamera = $modell
+  }
+  $objektiv = Get-ExifText $bild 0xA434
+  if ($objektiv) { $info.objektiv = $objektiv }
+  if ($bild.PropertyIdList -contains 0x8827) { $info.iso = [int][BitConverter]::ToUInt16($bild.GetPropertyItem(0x8827).Value, 0) }
+  $blende = Get-ExifBruch $bild 0x829D
+  if ($blende) { $info.blende = 'f/' + $blende.ToString('0.#', [Globalization.CultureInfo]::InvariantCulture) }
+  $zeit = Get-ExifBruch $bild 0x829A
+  if ($zeit) {
+    if ($zeit -lt 0.3) { $info.verschluss = '1/' + [Math]::Round(1 / $zeit) + ' s' }
+    else { $info.verschluss = $zeit.ToString('0.#', $de) + ' s' }
+  }
+  if ($bild.PropertyIdList -contains 0x9209) { $info.blitz = [bool]([BitConverter]::ToUInt16($bild.GetPropertyItem(0x9209).Value, 0) -band 1) }
+  return $info
+}
+
 function Set-Ausrichtung($bild) {
   if (-not ($bild.PropertyIdList -contains 0x0112)) { return }
   $o = [BitConverter]::ToUInt16($bild.GetPropertyItem(0x0112).Value, 0)

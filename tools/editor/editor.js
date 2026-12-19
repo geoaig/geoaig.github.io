@@ -26,7 +26,12 @@
     const r = await fetch(url, opt);
     let daten = null;
     try { daten = await r.json(); } catch { /* leer */ }
-    if (!r.ok) { const e = new Error(daten?.fehler || `Fehler ${r.status}`); e.daten = daten; throw e; }
+    if (!r.ok) {
+      // Die Oberfläche ist neuer als das laufende Programm: nach Änderungen am Editor hilft nur ein Neustart
+      const veraltet = daten?.fehler === 'Unbekannte Adresse.';
+      const e = new Error(veraltet ? 'Der Editor läuft noch mit dem alten Stand. Schließe das schwarze Fenster und starte „Editor starten.cmd“ neu.' : daten?.fehler || `Fehler ${r.status}`);
+      e.daten = daten; throw e;
+    }
     return daten;
   }
 
@@ -293,6 +298,8 @@
     zustand.fotoAlbumFolgt = inhalt.alben.filter((a) => a.kommend);
     zustand.fotoAlbum = zustand.fotoAlbum && alben.some((a) => a.id === zustand.fotoAlbum) ? zustand.fotoAlbum : alben[0]?.id;
     zustand.speichern = fotosSpeichern;
+    zustand.auswahl = new Set(); // angeklickte Fotos, Schlüssel „thema/datei“
+    menueZu(); ablageLeisteZu();
     fotosZeichnen();
   }
 
@@ -311,9 +318,11 @@
     const titel = (zustand.fotosJson.alben.find((a) => a.id === album.id) || {}).titelbild || '';
     fuelle(wurzel,
       h('h1', { text: 'Fotos verwalten' }),
-      h('p', { class: 'untertitel' }, 'Fotos hochladen, Bildtexte ändern, Reihenfolge festlegen und löschen. Beim Hochladen werden die Fotos verkleinert und GPS- und Kameradaten entfernt. Bitte nur Fotos ohne erkennbare Personen.'),
+      h('p', { class: 'untertitel' }, 'Fotos hochladen, Bildtexte ändern, Reihenfolge festlegen und löschen. Beim Hochladen werden die Fotos verkleinert und alle Metadaten samt GPS aus den Bilddateien entfernt. Aufnahmezeit, Kamera, Objektiv und Belichtung merkt sich der Editor getrennt und zeigt sie auf der Website unter „i“. Bitte nur Fotos ohne erkennbare Personen.'),
+      h('p', { class: 'hilfe' }, 'In ein anderes Thema verschieben: Foto auf ein Thema ziehen, oder rechte Maustaste bzw. „⇄“. Für mehrere Fotos erst die Bilder anklicken.'),
       h('div', { class: 'feld' }, h('label', { for: 'album-wahl' }, 'Album'), wahl),
       folgt,
+      album.themen.length ? nachtragenKasten(album) : null,
       album.themen.length ? null : h('p', { class: 'leer' }, 'Dieses Album hat noch kein Thema. Lege unter „Fotos & Alben“ ein Thema an.'),
       album.themen.map((t) => themaZeichnen(album, t, titel)));
     wurzel.scrollTop = scroll;
@@ -322,8 +331,8 @@
   function themaZeichnen(album, t, titelbild) {
     t.fotos.forEach((f) => { f._lokal = f._lokal || { text: f.text, c: f.c || '', weg: false }; });
     const raster = h('div', { class: 'raster' });
-    const textVorgabe = h('input', { type: 'text', value: t.name, 'aria-label': 'Bildtext für neue Fotos' });
-    textVorgabe.value = t.name;
+    const textVorgabe = h('input', { type: 'text', 'aria-label': 'Bildtext für neue Fotos', placeholder: 'leer = kein Bildtext', oninput: (e) => { t._neuText = e.target.value; } });
+    textVorgabe.value = t._neuText || '';
     const urheberVorgabe = h('input', { type: 'text', placeholder: 'z. B. © Max Muster (leer = von mir)', 'aria-label': 'Copyright für neue Fotos', oninput: (e) => { t._neuC = e.target.value; } });
     urheberVorgabe.value = t._neuC || '';
     t.fotos.forEach((f, i) => {
@@ -332,8 +341,22 @@
       eingabe.value = f._lokal.text;
       const urheber = h('input', { type: 'text', 'aria-label': 'Copyright', placeholder: '© Urheber (leer = von mir)', disabled: f._lokal.weg ? true : null, oninput: (e) => { f._lokal.c = e.target.value; t._dirty = true; aenderung(); } });
       urheber.value = f._lokal.c;
-      raster.append(h('div', { class: 'foto' + (f._lokal.weg ? ' entfernen' : '') },
-        h('img', { src: `/site/assets/fotos/${album.id}/${t.id}/klein/${f.datei}`, alt: f.text || f.datei, loading: 'lazy' }),
+      const schluessel = `${t.id}/${f.datei}`;
+      const bild = h('img', { src: `/site/assets/fotos/${album.id}/${t.id}/klein/${f.datei}`, alt: f.text || f.datei, loading: 'lazy', title: `${f.datei}\nAnklicken zum Auswählen, ziehen zum Verschieben`,
+        draggable: f._lokal.weg ? 'false' : 'true',
+        onclick: () => { if (f._lokal.weg) return; if (!zustand.auswahl.delete(schluessel)) zustand.auswahl.add(schluessel); karte.classList.toggle('gewaehlt', zustand.auswahl.has(schluessel)); },
+        ondragstart: (e) => {
+          const keys = zustand.auswahl.has(schluessel) ? [...zustand.auswahl] : [schluessel];
+          zustand.gezogen = keys;
+          e.dataTransfer.setData('application/x-foto', JSON.stringify(keys));
+          e.dataTransfer.effectAllowed = 'move';
+          setTimeout(() => ablageLeiste(album), 0);
+        },
+        ondragend: () => ablageLeisteZu() });
+      const menue = (x, y) => verschiebeMenue(album, zustand.auswahl.has(schluessel) ? [...zustand.auswahl] : [schluessel], x, y);
+      const karte = h('div', { class: 'foto' + (f._lokal.weg ? ' entfernen' : '') + (zustand.auswahl.has(schluessel) ? ' gewaehlt' : ''),
+        oncontextmenu: (e) => { if (e.target.tagName === 'INPUT' || f._lokal.weg) return; e.preventDefault(); menue(e.clientX, e.clientY); } },
+        bild,
         h('div', { class: 'unten' }, eingabe, urheber,
           ist ? h('span', { class: 'titel-marke' }, '★ Albumtitel') : null,
           h('div', { class: 'reihe' },
@@ -342,18 +365,126 @@
             f._lokal.weg
               ? h('button', { type: 'button', class: 'knopf knopf--klein', onclick: () => { f._lokal.weg = false; fotosZeichnen(); } }, 'Doch behalten')
               : h('button', { type: 'button', class: 'knopf knopf--klein knopf--gefahr', 'aria-label': 'Foto löschen', onclick: () => { f._lokal.weg = true; t._dirty = true; aenderung(); fotosZeichnen(); } }, '✕'),
-            !ist && !f._lokal.weg ? h('button', { type: 'button', class: 'knopf knopf--klein', title: 'Als Titelbild der Albumkarte verwenden', onclick: () => albumTitel(album.id, `${t.id}/klein/${f.datei}`, f._lokal.text) }, '★') : null))));
+            !ist && !f._lokal.weg ? h('button', { type: 'button', class: 'knopf knopf--klein', title: 'Als Titelbild der Albumkarte verwenden', onclick: () => albumTitel(album.id, `${t.id}/klein/${f.datei}`, f._lokal.text) }, '★') : null,
+            f._lokal.weg ? null : h('button', { type: 'button', class: 'knopf knopf--klein', title: 'In ein anderes Thema verschieben', 'aria-label': 'Foto verschieben', onclick: (e) => { const r = e.currentTarget.getBoundingClientRect(); menue(r.left, r.bottom + 4); } }, '⇄'))));
+      raster.append(karte);
     });
     const datei = h('input', { type: 'file', multiple: true, accept: 'image/jpeg,image/png,image/tiff,image/bmp', onchange: (e) => hochladen(album, t, [...e.target.files], textVorgabe.value, urheberVorgabe.value) });
-    const ablage = h('label', { class: 'ablage', ondragover: (e) => { e.preventDefault(); ablage.classList.add('drueber'); }, ondragleave: () => ablage.classList.remove('drueber'),
-      ondrop: (e) => { e.preventDefault(); ablage.classList.remove('drueber'); hochladen(album, t, [...e.dataTransfer.files], textVorgabe.value, urheberVorgabe.value); } },
+    // Ein gezogenes Foto aus der Seite ist kein Upload: dann übernimmt das Thema selbst
+    const ablage = h('label', { class: 'ablage', ondragover: (e) => { if (istFotoZug(e)) return; e.preventDefault(); ablage.classList.add('drueber'); }, ondragleave: () => ablage.classList.remove('drueber'),
+      ondrop: (e) => { if (istFotoZug(e)) return; e.preventDefault(); ablage.classList.remove('drueber'); hochladen(album, t, [...e.dataTransfer.files], textVorgabe.value, urheberVorgabe.value); } },
       'Fotos hierher ziehen oder zum Auswählen klicken (JPG, PNG)', datei);
-    return h('section', { class: 'themen-abschnitt' }, h('h2', { text: `${t.name} (${t.fotos.filter((f) => !f._lokal.weg).length})` }),
+    return h('section', { class: 'themen-abschnitt', ...zielFuer(album, album.id, t.id) }, h('h2', { text: `${t.name} (${t.fotos.filter((f) => !f._lokal.weg).length})` }),
       t.fotos.length ? raster : h('p', { class: 'leer' }, 'Noch keine Fotos.'),
       h('div', { class: 'feld' }, h('label', {}, 'Bildtext für neue Fotos'), textVorgabe),
       h('div', { class: 'feld' }, h('label', {}, 'Copyright für neue Fotos (optional)'), urheberVorgabe,
         h('p', { class: 'hilfe' }, 'Nur für Fotos, die nicht von dir sind. Der Text erscheint klein unten rechts auf dem Foto. Leer lassen bei eigenen Fotos.')),
       ablage);
+  }
+
+  // ---- Fotos zwischen Themen verschieben
+  const istFotoZug = (e) => [...e.dataTransfer.types].includes('application/x-foto');
+
+  // Ereignisse für ein Ablageziel (Themenabschnitt oder Feld in der Leiste)
+  const zielFuer = (album, zielAlbum, zielThema) => ({
+    ondragover: (e) => { if (!istFotoZug(e)) return; e.preventDefault(); e.dataTransfer.dropEffect = 'move'; e.currentTarget.classList.add('ziel'); },
+    ondragleave: (e) => { if (!e.currentTarget.contains(e.relatedTarget)) e.currentTarget.classList.remove('ziel'); },
+    ondrop: (e) => {
+      if (!istFotoZug(e)) return;
+      e.preventDefault(); e.currentTarget.classList.remove('ziel');
+      const keys = zustand.gezogen || []; ablageLeisteZu();
+      verschieben(album, keys, zielAlbum, zielThema);
+    },
+  });
+
+  // Während des Ziehens stehen alle Themen oben bereit, damit man nicht scrollen muss
+  function ablageLeiste(album) {
+    ablageLeisteZu();
+    document.body.append(h('div', { class: 'zugleiste', id: 'zugleiste' }, h('b', {}, 'Verschieben nach:'),
+      album.themen.map((t) => h('div', { class: 'zugziel', ...zielFuer(album, album.id, t.id) }, t.name)),
+      album.themen.length < 2 ? h('span', {}, 'Dieses Album hat nur ein Thema. Neue Themen legst du unter „Fotos & Alben“ an.') : null));
+  }
+  function ablageLeisteZu() { document.getElementById('zugleiste')?.remove(); }
+
+  function menueZu() { document.getElementById('menue')?.remove(); }
+  function verschiebeMenue(album, keys, x, y) {
+    menueZu();
+    const quellen = new Set(keys.map((k) => k.split('/')[0]));
+    const eintrag = (a, t, text) => h('button', { type: 'button', role: 'menuitem', onclick: () => { menueZu(); verschieben(album, keys, a, t); } }, text);
+    const hier = album.themen.filter((t) => quellen.size > 1 || !quellen.has(t.id)).map((t) => eintrag(album.id, t.id, t.name));
+    const andere = zustand.fotoAlben.filter((a) => a.id !== album.id && a.themen.length)
+      .flatMap((a) => [h('div', { class: 'menue-titel' }, a.titel), ...a.themen.map((t) => eintrag(a.id, t.id, t.name))]);
+    const menue = h('div', { class: 'menue', id: 'menue', role: 'menu' },
+      h('div', { class: 'menue-kopf' }, keys.length > 1 ? `${keys.length} Fotos verschieben nach` : 'Foto verschieben nach'),
+      hier.length ? hier : h('p', {}, 'Kein anderes Thema in diesem Album. Neue Themen legst du unter „Fotos & Alben“ an.'),
+      andere);
+    document.body.append(menue);
+    menue.style.left = Math.max(8, Math.min(x, innerWidth - menue.offsetWidth - 8)) + 'px';
+    menue.style.top = Math.max(8, Math.min(y, innerHeight - menue.offsetHeight - 8)) + 'px';
+    menue.querySelector('button')?.focus();
+  }
+  document.addEventListener('pointerdown', (e) => { if (!e.target.closest('#menue')) menueZu(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') menueZu(); });
+  // Ein daneben fallen gelassenes Foto soll der Browser nicht als Seite öffnen
+  for (const art of ['dragover', 'drop']) document.addEventListener(art, (e) => { if (istFotoZug(e)) e.preventDefault(); });
+
+  // Wird sofort gespeichert. Ungespeicherte Bildtexte, Reihenfolge und Löschmarken bleiben erhalten.
+  async function verschieben(album, keys, zielAlbum, zielThema) {
+    const jeThema = {};
+    for (const k of keys) { const [thema, datei] = k.split('/'); if (album.id !== zielAlbum || thema !== zielThema) (jeThema[thema] = jeThema[thema] || []).push(datei); }
+    if (!Object.keys(jeThema).length) return;
+    const ziel = zustand.fotoAlben.find((a) => a.id === zielAlbum).themen.find((t) => t.id === zielThema);
+    let anzahl = 0;
+    status('Verschiebe …');
+    try {
+      for (const [thema, dateien] of Object.entries(jeThema)) {
+        const erg = await api('POST', '/api/foto-verschieben', { von: { album: album.id, thema }, nach: { album: zielAlbum, thema: zielThema }, dateien });
+        const quelle = album.themen.find((t) => t.id === thema);
+        for (const { alt, foto } of erg.verschoben) {
+          const i = quelle.fotos.findIndex((f) => f.datei === alt);
+          const [vorher] = quelle.fotos.splice(i, 1);
+          const lokal = vorher._lokal || { text: foto.text, c: foto.c || '', weg: false };
+          ziel.fotos.push({ ...foto, _lokal: lokal });
+          if (lokal.text !== foto.text || lokal.c !== (foto.c || '')) { ziel._dirty = true; aenderung(); }
+          anzahl++;
+        }
+      }
+      status(zustand.geaendert ? 'Ungespeicherte Änderungen' : '');
+      toast(`${anzahl} Foto(s) nach „${ziel.name}“ verschoben.`);
+    } catch (e) { status('Verschieben fehlgeschlagen', true); toast(e.message, true); }
+    zustand.auswahl.clear();
+    zustand.fotosJson = await api('GET', '/api/inhalt/fotos');
+    vorschauNeu(); fotosZeichnen(); onlineZahl();
+  }
+
+  // ---- Aufnahmedaten für schon hochgeladene Fotos aus den Originalen nachtragen
+  function nachtragenKasten(album) {
+    const alle = album.themen.flatMap((t) => t.fotos);
+    const mit = alle.filter((f) => f.info).length;
+    const datei = h('input', { type: 'file', multiple: true, accept: 'image/jpeg,image/png,image/tiff,image/bmp', onchange: (e) => nachtragen(album, [...e.target.files]) });
+    const ablage = h('label', { class: 'ablage', ondragover: (e) => { if (istFotoZug(e)) return; e.preventDefault(); ablage.classList.add('drueber'); }, ondragleave: () => ablage.classList.remove('drueber'),
+      ondrop: (e) => { if (istFotoZug(e)) return; e.preventDefault(); ablage.classList.remove('drueber'); nachtragen(album, [...e.dataTransfer.files]); } },
+      'Originale hierher ziehen oder zum Auswählen klicken', datei);
+    return h('details', { class: 'nachtragen' }, h('summary', {}, `Aufnahmedaten nachtragen (${mit} von ${alle.length} Fotos haben welche)`),
+      h('p', { class: 'hilfe' }, 'Für Fotos, die schon hochgeladen sind: Wähle die Originaldateien dieses Albums. Es werden nur Aufnahmezeit, Kamera, Objektiv, ISO, Blende, Verschlusszeit und Blitz gelesen. Die Bilder auf der Website bleiben, wie sie sind. Zugeordnet wird über den Dateinamen.'),
+      ablage);
+  }
+
+  async function nachtragen(album, dateien) {
+    dateien = dateien.filter((d) => /\.(jpe?g|png|tiff?|bmp)$/i.test(d.name));
+    if (!dateien.length) { toast('Bitte JPG-Dateien wählen.', true); return; }
+    let n = 0, ergaenzt = 0, unbekannt = 0, leer = 0, fehler = 0;
+    for (const d of dateien) {
+      n++; status(`Lese Aufnahmedaten ${n} von ${dateien.length}: ${d.name} …`);
+      try {
+        const erg = await api('POST', `/api/foto-info?album=${album.id}&dateiname=${encodeURIComponent(d.name)}`, d, true);
+        if (!erg.gefunden) unbekannt++; else if (!erg.hatDaten) leer++; else ergaenzt++;
+        for (const x of erg.treffer) { const f = album.themen.find((t) => t.id === x.thema)?.fotos.find((y) => y.datei === x.datei); if (f) f.info = x.info; }
+      } catch (e) { fehler++; toast(`${d.name}: ${e.message}`, true); }
+    }
+    status(zustand.geaendert ? 'Ungespeicherte Änderungen' : '');
+    toast(`Aufnahmedaten ergänzt: ${ergaenzt}` + (unbekannt ? `\nKein Foto mit diesem Namen im Album: ${unbekannt}` : '') + (leer ? `\nOhne Aufnahmedaten in der Datei: ${leer}` : '') + (fehler ? `\nFehler: ${fehler}` : ''));
+    vorschauNeu(); fotosZeichnen(); onlineZahl();
   }
 
   async function hochladen(album, t, dateien, text, urheber = '') {

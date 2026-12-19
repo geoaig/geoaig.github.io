@@ -79,16 +79,29 @@
     {
       "id": "graz",
       "titel": "Graz",
-      "untertitel": "daheim",
+      "untertitel": "in und um Graz, von Sonnenaufgang bis in die Nacht",
       "kommend": false,
       "themen": [
         {
           "id": "fotos",
           "name": "Fotos",
           "text": ""
+        },
+        {
+          "id": "schlossberg",
+          "name": "Am Schlossberg",
+          "text": "Mitten in Graz mit Blick auf Plabutsch, Gleinalm, Schöckl, Wildoner Berg und Slowenien"
+        },
+        {
+          "id": "reininghaus",
+          "name": "Reininghaus",
+          "text": "Ein neuer Stadtteil entsteht in unmittelbarer Nähe zum Zentrum."
         }
       ],
-      "seitenBeschreibung": "Fotos: Graz"
+      "seitenBeschreibung": "Fotos: Graz",
+      "titelbild": "fotos/klein/img-0192.jpg",
+      "titelbildAlt": "The Needle",
+      "einleitung": "Hier lebe ich mit meiner Familie, hier ich arbeite ich, hier verbringe ich die meiste Zeit."
     },
     {
       "id": "caorle",

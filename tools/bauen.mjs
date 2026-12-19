@@ -88,6 +88,13 @@ export function pruefeStruktur(inhalt) {
   return fehler;
 }
 
+// Alle Fotolisten im Repository, auch die von ausgeblendeten oder entfernten Alben (öffentlich sind sie trotzdem)
+function alleFotolisten() {
+  const basis = join(WURZEL, 'assets', 'fotos');
+  const ordner = (p) => (existsSync(p) ? readdirSync(p, { withFileTypes: true }).filter((d) => d.isDirectory() && ID.test(d.name)).map((d) => d.name) : []);
+  return ordner(basis).flatMap((a) => ordner(join(basis, a)).filter((t) => existsSync(join(basis, a, t, 'album.js'))).map((t) => ({ album: a, thema: t })));
+}
+
 // Prüfung auf Privates und kaputte Verweise vor dem Veröffentlichen
 export function pruefen(inhalt) {
   const fehler = [], warnungen = [];
@@ -97,9 +104,21 @@ export function pruefen(inhalt) {
     else if (Array.isArray(v)) v.forEach((x, i) => sammle(x, `${pfad}[${i + 1}]`));
     else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) sammle(x, pfad ? `${pfad}.${k}` : k);
   })(inhalt, '');
+  // Bildtexte und Copyright stehen nicht in inhalt/, sondern in den album.js-Dateien
+  const sichtbar = new Set(inhalt.fotos.alben.filter((a) => !a.kommend).flatMap((a) => (a.themen || []).map((t) => `${a.id}/${t.id}`)));
+  for (const { album, thema } of alleFotolisten()) {
+    const name = `${album}/${thema}`;
+    let fotos;
+    try { fotos = leseAlbum(WURZEL, name); } catch { fehler.push(`Fotoliste assets/fotos/${name}/album.js ist beschädigt und kann nicht geprüft werden.`); continue; }
+    for (const f of fotos) {
+      strings.push([`Foto ${name}/${f.datei}, Bildtext`, f.text]);
+      strings.push([`Foto ${name}/${f.datei}, Copyright`, f.c]);
+    }
+    if (fotos.length && !sichtbar.has(name)) warnungen.push(`${name}: ${fotos.length} Foto(s) ohne sichtbare Seite. Sie werden trotzdem veröffentlicht und sind über die direkte Adresse abrufbar. Sollen sie weg, lösch den Ordner assets/fotos/${name}.`);
+  }
   for (const [pfad, s] of strings) {
     if (/mailName|mailDomain/.test(pfad)) continue;
-    if (/[\w.+-]+@[\w-]+(\.[\w-]+)+/.test(s)) fehler.push(`${pfad}: enthält eine E-Mail-Adresse im Klartext. Adress-Sammler lesen sie aus. Trag sie im Feld „Name vor dem @“ der Kontaktseite ein.`);
+    if (/[\w.+-]+@[\w-]+(\.[\w-]+)+/.test(s)) fehler.push(`${pfad}: enthält eine E-Mail-Adresse im Klartext. Adress-Sammler lesen sie aus. ${pfad.startsWith('Foto ') ? 'Entferne sie unter „Fotos verwalten“.' : 'Trag sie im Feld „Name vor dem @“ der Kontaktseite ein.'}`);
     const ip = s.match(/\b(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})\b/);
     if (ip && ip.slice(1).every((x) => Number(x) < 256)) {
       const [a, b] = [Number(ip[1]), Number(ip[2])];

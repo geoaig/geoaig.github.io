@@ -60,13 +60,13 @@ export const SEITEN = [
       {
         t: 'liste', k: 'alben', l: 'Alben (Reiseziele)', titelFeld: 'titel', einzahl: 'Album', slugVon: 'titel',
         hilfe: 'Jedes Album bekommt eine eigene Seite unter /fotos/<Ordnername>/. Die Fotos selbst verwaltest du unter „Fotos verwalten“.',
-        loeschHinweis: 'Das Album verschwindet von der Website. Die Fotodateien bleiben auf deinem Rechner im Projektordner (assets/fotos) liegen.',
+        loeschHinweis: 'Die Albumseite verschwindet. Die Fotos bleiben aber im Projektordner (assets/fotos), werden mitveröffentlicht und sind über die direkte Adresse weiter abrufbar. Sollen sie weg, lösch sie vorher unter „Fotos verwalten“.',
         neu: { id: '', titel: 'Neues Album', untertitel: '', kommend: false, zeile: '', einleitung: '', seitenBeschreibung: '', themen: [{ id: 'fotos', name: 'Fotos', text: '' }] },
         item: [
           { k: 'id', t: 'id', l: 'Ordnername', hilfe: 'Kleinbuchstaben, Ziffern, Bindestrich. Nach dem Anlegen nicht mehr änderbar.', sperreNachAnlegen: true },
           { k: 'titel', t: 'text', l: 'Titel' },
           { k: 'untertitel', t: 'text', l: 'Zeile auf der Karte', hilfe: 'z. B. „August 2026 · Nuuk, Diskobucht“' },
-          { k: 'kommend', t: 'ja-nein', l: 'Album folgt erst (noch ohne eigene Seite)', hilfe: 'Angehakt zeigt die Übersicht nur einen Platzhalter „Folgt“.' },
+          { k: 'kommend', t: 'ja-nein', l: 'Album folgt erst (noch ohne eigene Seite)', hilfe: 'Angehakt zeigt die Übersicht nur einen Platzhalter „Folgt“. Schon hochgeladene Fotos bleiben über ihre direkte Adresse abrufbar.' },
           { k: 'titelbild', t: 'albumfoto', l: 'Titelbild der Karte', nurWenn: { kommend: false }, hilfe: 'Foto aus diesem Album. Ein Copyright des Fotos erscheint automatisch auch auf der Karte.' },
           { k: 'titelbildAlt', t: 'text', l: 'Bildbeschreibung des Titelbilds', nurWenn: { kommend: false } },
           { k: 'zeile', t: 'text', l: 'Kleine Zeile über der Überschrift', nurWenn: { kommend: false }, hilfe: 'z. B. „August 2026“' },
@@ -74,7 +74,7 @@ export const SEITEN = [
           { k: 'seitenBeschreibung', t: 'area', l: 'Beschreibung für Suchmaschinen', zeilen: 2, nurWenn: { kommend: false } },
           {
             t: 'liste', k: 'themen', l: 'Themen im Album', titelFeld: 'name', einzahl: 'Thema', slugVon: 'name', nurWenn: { kommend: false },
-            loeschHinweis: 'Das Thema verschwindet von der Albumseite. Die Fotodateien bleiben auf deinem Rechner im Projektordner (assets/fotos) liegen.',
+            loeschHinweis: 'Das Thema verschwindet von der Albumseite. Die Fotos bleiben aber im Projektordner (assets/fotos), werden mitveröffentlicht und sind über die direkte Adresse weiter abrufbar. Sollen sie weg, lösch sie vorher unter „Fotos verwalten“.',
             neu: { id: '', name: 'Neues Thema', text: '' },
             item: [
               { k: 'id', t: 'id', l: 'Ordnername', hilfe: 'Nach dem Anlegen nicht mehr änderbar.', sperreNachAnlegen: true },

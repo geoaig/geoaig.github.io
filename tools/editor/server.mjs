@@ -3,14 +3,14 @@
 //   Editor:   http://127.0.0.1:8090
 //   Vorschau: http://127.0.0.1:8080   (die gebaute Website, wie sie online aussehen wird)
 import { createServer } from 'node:http';
-import { readFile, stat, writeFile, rm, mkdir } from 'node:fs/promises';
+import { readFile, stat, writeFile, rm, mkdir, rename } from 'node:fs/promises';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, extname, normalize, sep } from 'node:path';
 import { execFile, exec } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 import { tmpdir } from 'node:os';
 import { bauen, laden, pruefen, pruefeStruktur, WURZEL, DATEIEN, SYMBOLE, ID } from '../bauen.mjs';
-import { leseAlbum, schreibeAlbum, albumPfad, DATEI_NAME } from '../lib/album.mjs';
+import { leseAlbum, schreibeAlbum, albumPfad, saubereInfo, DATEI_NAME } from '../lib/album.mjs';
 import { SEITEN } from './schema.mjs';
 
 const EDITOR_PORT = Number(process.env.EDITOR_PORT) || 8090;
@@ -130,7 +130,8 @@ async function fotosSpeichern(album, thema, body) {
   return { fotos: leseAlbum(WURZEL, name) };
 }
 
-async function fotoVerarbeiten(req, url, { album, banner }) {
+// Hochgeladene Datei kurz zwischenspeichern, ein Foto-Skript darauf anwenden, danach löschen
+async function mitUpload(req, url, skript, argumente) {
   const roh = await lesen(req, MAX_UPLOAD);
   if (!roh.length) throw new Fehler('Leere Datei.');
   const dateiname = String(url.searchParams.get('dateiname') || 'foto.jpg');
@@ -139,10 +140,8 @@ async function fotoVerarbeiten(req, url, { album, banner }) {
   const tmp = join(tmpdir(), `georgaigner-upload-${randomBytes(6).toString('hex')}${endung}`);
   await writeFile(tmp, roh);
   try {
-    const args = ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', join(WURZEL, 'tools', 'Foto-Verarbeiten.ps1'), '-Datei', tmp, '-Album', album];
     const basis = dateiname.slice(0, dateiname.length - endung.length);
-    args.push('-Name', banner ? 'titelbild-' + randomBytes(3).toString('hex') : basis);
-    if (banner) args.push('-KleinKante', '1200');
+    const args = ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', join(WURZEL, 'tools', skript), '-Datei', tmp, ...argumente(basis)];
     const { stdout } = await lauf('powershell.exe', args, { timeout: 120000 });
     const zeile = stdout.trim().split(/\r?\n/).pop();
     return JSON.parse(zeile);
@@ -150,6 +149,77 @@ async function fotoVerarbeiten(req, url, { album, banner }) {
     const grund = /FromStream|Parameter ist ung|Parameter is not valid|out of memory/i.test(e.message) ? 'Die Datei ist kein gültiges Bild (oder beschädigt).' : String(e.message).split(/\r?\n/)[0];
     throw new Fehler('Das Foto konnte nicht verarbeitet werden: ' + grund, 400);
   } finally { await rm(tmp, { force: true }); }
+}
+
+const fotoVerarbeiten = (req, url, { album, banner }) => mitUpload(req, url, 'Foto-Verarbeiten.ps1',
+  (basis) => ['-Album', album, '-Name', banner ? 'titelbild-' + randomBytes(3).toString('hex') : basis, ...(banner ? ['-KleinKante', '1200'] : [])]);
+
+// Fotos in ein anderes Thema (auch eines anderen Albums) verschieben
+async function fotosVerschieben(body) {
+  const von = pruefeAlbumThema(body?.von?.album, body?.von?.thema);
+  const nach = pruefeAlbumThema(body?.nach?.album, body?.nach?.thema);
+  if (von === nach) throw new Fehler('Die Fotos sind schon in diesem Thema.');
+  const dateien = [...new Set(Array.isArray(body?.dateien) ? body.dateien : [])];
+  if (!dateien.length || !dateien.every((d) => DATEI_NAME.test(d))) throw new Fehler('Ungültige Daten.');
+
+  const quelle = leseAlbum(WURZEL, von), ziel = leseAlbum(WURZEL, nach);
+  const fotos = dateien.map((d) => { const f = quelle.find((x) => x.datei === d); if (!f) throw new Fehler('Unbekanntes Foto: ' + d); return f; });
+  const quellOrdner = albumPfad(WURZEL, von), zielOrdner = albumPfad(WURZEL, nach);
+  await mkdir(join(zielOrdner, 'klein'), { recursive: true });
+
+  const verschoben = [];
+  for (const f of fotos) {
+    // Vorhandene Datei im Ziel nie überschreiben
+    const basis = f.datei.replace(/\.jpg$/, '');
+    let name = f.datei, n = 2;
+    while (ziel.some((x) => x.datei === name) || existsSync(join(zielOrdner, name)) || existsSync(join(zielOrdner, 'klein', name))) name = `${basis}-${n++}.jpg`;
+    for (const unter of ['', 'klein']) await rename(join(quellOrdner, unter, f.datei), join(zielOrdner, unter, name));
+    const foto = { ...f, datei: name };
+    ziel.push(foto);
+    verschoben.push({ alt: f.datei, foto });
+    // Nach jedem Foto speichern, damit Listen und Dateien auch bei einem Fehler zusammenpassen
+    schreibeAlbum(WURZEL, nach, ziel);
+    schreibeAlbum(WURZEL, von, quelle.filter((x) => !verschoben.some((v) => v.alt === x.datei)));
+  }
+
+  // Zeigte das Albumtitelbild auf eines der Fotos?
+  const inhalt = laden();
+  const [vonAlbum, vonThema] = von.split('/'), [nachAlbum, nachThema] = nach.split('/');
+  const a = inhalt.fotos.alben.find((x) => x.id === vonAlbum);
+  const [t, , datei] = String(a?.titelbild || '').split('/');
+  const treffer = t === vonThema && verschoben.find((v) => v.alt === datei);
+  if (treffer) {
+    if (vonAlbum === nachAlbum) a.titelbild = `${nachThema}/klein/${treffer.foto.datei}`; else delete a.titelbild;
+    await writeFile(join(WURZEL, 'inhalt', 'fotos.json'), JSON.stringify(inhalt.fotos, null, 2) + '\n', 'utf8');
+  }
+  bauen();
+  return { verschoben };
+}
+
+// Aufnahmedaten aus einem Originalfoto lesen und beim gleichnamigen Foto des Albums eintragen
+async function fotoInfoNachtragen(req, url) {
+  const album = url.searchParams.get('album');
+  const a = laden().fotos.alben.find((x) => x.id === album && !x.kommend);
+  if (!a) throw new Fehler('Dieses Album gibt es nicht.', 404);
+  return nacheinander(async () => {
+    const r = await mitUpload(req, url, 'Foto-Info.ps1', (basis) => ['-Name', basis]);
+    const info = saubereInfo(r.info);
+    const treffer = [];
+    let gefunden = 0;
+    for (const t of a.themen || []) {
+      const name = `${a.id}/${t.id}`;
+      const liste = leseAlbum(WURZEL, name);
+      const f = liste.find((x) => x.datei === r.name);
+      if (!f) continue;
+      gefunden++;
+      if (!info) continue;
+      f.info = info;
+      schreibeAlbum(WURZEL, name, liste);
+      treffer.push({ thema: t.id, datei: f.datei, info });
+    }
+    if (treffer.length) bauen();
+    return { gefunden, hatDaten: !!info, treffer };
+  });
 }
 
 async function fotoHochladen(req, url) {
@@ -160,7 +230,7 @@ async function fotoHochladen(req, url) {
   return nacheinander(async () => {
     const r = await fotoVerarbeiten(req, url, { album: name });
     const liste = leseAlbum(WURZEL, name);
-    liste.push({ datei: r.datei, text, c, b: r.b, h: r.h });
+    liste.push({ datei: r.datei, text, c, info: saubereInfo(r.info) || undefined, b: r.b, h: r.h });
     schreibeAlbum(WURZEL, name, liste);
     bauen();
     return { fotos: liste };
@@ -233,6 +303,8 @@ const editor = createServer(async (req, res) => {
       t = p.match(/^\/api\/fotos\/([a-z0-9-]+)\/([a-z0-9-]+)$/);
       if (t && m === 'PUT') { const daten = JSON.parse((await lesen(req)).toString('utf8')); return json(res, 200, await nacheinander(() => fotosSpeichern(t[1], t[2], daten))); }
       if (p === '/api/foto' && m === 'POST') return json(res, 200, await fotoHochladen(req, url));
+      if (p === '/api/foto-info' && m === 'POST') return json(res, 200, await fotoInfoNachtragen(req, url));
+      if (p === '/api/foto-verschieben' && m === 'POST') { const daten = JSON.parse((await lesen(req)).toString('utf8')); return json(res, 200, await nacheinander(() => fotosVerschieben(daten))); }
       if (p === '/api/titelbild' && m === 'POST') return json(res, 200, await bannerHochladen(req, url));
       if (p === '/api/pruefung' && m === 'GET') { const inhalt = laden(); const f = pruefeStruktur(inhalt); const pr = pruefen(inhalt); return json(res, 200, { fehler: [...f, ...pr.fehler], warnungen: pr.warnungen }); }
       if (p === '/api/git' && m === 'GET') return json(res, 200, await gitStand());

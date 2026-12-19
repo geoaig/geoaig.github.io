@@ -5,18 +5,21 @@ Keine Cookies, kein Tracking, keine externen Dienste. Die Schrift wird lokal aus
 
 ## Inhalte ändern: der Editor
 
-Doppelklick auf **`Editor starten.cmd`** (Node.js muss installiert sein). Es öffnet sich
+Doppelklick auf **`Editor starten.cmd`** (Node.js ab Version 18 muss installiert sein, getestet mit Version 26). Es öffnet sich
 http://127.0.0.1:8090 im Browser, nur von diesem Rechner aus erreichbar.
 
 - **Seiten** (Start, Fotos & Alben, Musik & Chor, IT, Kontakt, Rechtliches): Texte, Kacheln, Termine, Projekte
   als Formular bearbeiten. Mit „Speichern“ werden die Seiten neu erzeugt und rechts in der Vorschau gezeigt.
 - **Fotos verwalten**: Fotos per Drag & Drop hochladen (werden automatisch gedreht, verkleinert und von allen
-  Metadaten wie GPS und Kamera befreit), Bildtexte ändern, Reihenfolge festlegen, löschen, Albumtitelbild wählen.
+  Metadaten wie GPS befreit), Bildtexte ändern, Reihenfolge festlegen, löschen, Albumtitelbild wählen.
+  Fotos in ein anderes Thema verschiebst du durch Ziehen oder mit der rechten Maustaste (mehrere vorher anklicken).
+  Aufnahmezeit, Kamera, Objektiv, ISO, Blende, Verschlusszeit und Blitz werden beim Hochladen getrennt gemerkt und
+  auf der Website unter „i“ angezeigt. Für ältere Fotos: „Aufnahmedaten nachtragen“ mit den Originalen.
   Neue Alben und Themen legst du unter „Fotos & Alben“ an. Alben, die noch auf „folgt“ stehen, schaltest du
   in „Fotos verwalten“ mit einem Klick frei. Für Fotos, die nicht von dir sind, gibt es ein Feld „Copyright“:
   Der Text erscheint klein unten rechts auf dem Foto (Vorschau und Großansicht).
 - **Veröffentlichen**: zeigt, was sich geändert hat, prüft auf Privates (E-Mail-Adressen im Klartext, IP-Adressen
-  aus dem Heimnetz) und lädt nach deiner Bestätigung zu GitHub hoch. Ein bis zwei Minuten später ist es online.
+  aus dem Heimnetz, auch in Bildtexten und Copyright-Angaben) und lädt nach deiner Bestätigung zu GitHub hoch. Ein bis zwei Minuten später ist es online.
 
 Termine auf der Musik-Seite verschwinden von selbst am Tag nach dem letzten Datum.
 Auszeichnung in Texten: `[Linktext](https://adresse)` und `**fett**`.
@@ -58,8 +61,9 @@ HEIC-Dateien vorher als JPG exportieren. Das Thema muss vorher im Editor unter �
 
 ## Regeln für das öffentliche Repository
 
+- Alles unter `assets/fotos/` ist öffentlich, auch die Fotos ausgeblendeter oder entfernter Alben.
 - Keine privaten Daten, Passwörter, Zugangsdaten oder Infos zum Heimnetz einchecken. Private Notizen gehören
   in den ausgeschlossenen Ordner `_privat/`.
 - E-Mail-Adressen nie im Klartext in Texte schreiben (der Editor weist darauf hin), sondern im Kontaktformular
   „Name vor dem @“ und „Domain“ getrennt eintragen.
-- Fotos nur über den Editor oder die Foto-Skripte einfügen, damit GPS- und Kameradaten entfernt werden.
+- Fotos nur über den Editor oder die Foto-Skripte einfügen, damit GPS- und andere Metadaten entfernt werden.

@@ -6,6 +6,8 @@
   Dreht das Bild richtig, verkleinert es, entfernt ALLE Metadaten (EXIF, GPS, Kamera) und
   legt es in assets\fotos\<Album>\ ab (große Ansicht + klein\ Vorschau). Danach prüft das
   Skript beide Dateien und bricht ab, falls noch EXIF- oder GPS-Einträge vorhanden sind.
+  Aufnahmezeit, Kamera, Objektiv und Belichtung werden vorher ausgelesen und getrennt
+  zurückgegeben (für die Info-Anzeige auf der Website).
   Andere Fotos und album.js bleiben unberührt. Ausgabe: eine Zeile JSON mit Dateiname,
   Breite, Höhe und Aufnahmedatum.
 
@@ -50,6 +52,7 @@ try {
   $bild = [System.Drawing.Image]::FromStream($ms)
   try {
     $datum = Get-Aufnahmedatum $bild $quelle.FullName
+    $info = Get-Aufnahmedaten $bild
     Set-Ausrichtung $bild
     $gross = Save-Verkleinert $bild $MaxKante (Join-Path $ziel $name)
     $null = Save-Verkleinert $bild $KleinKante (Join-Path $zielKlein $name)
@@ -64,4 +67,4 @@ try {
   throw
 }
 
-[pscustomobject]@{ datei = $name; b = $gross[0]; h = $gross[1]; datum = $datum.ToString('s') } | ConvertTo-Json -Compress
+[pscustomobject]@{ datei = $name; b = $gross[0]; h = $gross[1]; datum = $datum.ToString('s'); info = $info } | ConvertTo-Json -Compress

@@ -139,12 +139,20 @@ a.kachel:hover{border-color:var(--geoaig-blue);transform:translateY(-2px);color:
 .lk-bild{position:relative;display:flex;max-width:100%;max-height:100%;will-change:transform}
 .foto-c{position:absolute;right:6px;bottom:6px;max-width:calc(100% - 12px);padding:2px 7px;border-radius:6px;background:rgba(16,27,61,.66);color:#fff;font:600 11px/1.35 var(--geoaig-font);pointer-events:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lk-bild .foto-c{font-size:12.5px;right:10px;bottom:10px}
-.leuchtkasten figcaption{position:absolute;top:12px;left:12px;max-width:calc(100% - 150px);padding:5px 11px;border-radius:8px;background:rgba(11,19,48,.6);color:#fff;font-size:14px;font-weight:600;line-height:1.35;text-align:left;pointer-events:none}
+.leuchtkasten figcaption{position:absolute;top:12px;left:12px;max-width:calc(100% - 205px);padding:5px 11px;border-radius:8px;background:rgba(11,19,48,.6);color:#fff;font-size:14px;font-weight:600;line-height:1.35;text-align:left;pointer-events:none}
 .lk-knopf{position:absolute;background:rgba(11,19,48,.55);z-index:3;color:#fff;border:0;width:48px;height:48px;border-radius:50%;font:900 24px/1 var(--geoaig-font);cursor:pointer;display:grid;place-items:center}
 .lk-knopf:hover{background:rgba(255,255,255,.22)}
 .lk-zu{top:14px;right:14px}
 .lk-knopf[hidden]{display:none}
-.lk-voll{top:14px;right:70px;font-size:20px}
+.lk-info{top:14px;right:70px;font-family:Georgia,serif;font-style:italic;font-size:22px}
+.lk-info[aria-expanded="true"]{background:#fff;color:#101B3D}
+.lk-voll{top:14px;right:126px;font-size:20px}
+.lk-daten{position:absolute;z-index:4;left:12px;bottom:12px;max-width:min(360px,calc(100% - 24px));max-height:60%;overflow:auto;padding:12px 14px;border-radius:10px;background:rgba(11,19,48,.82);color:#fff;font-size:13.5px;line-height:1.4}
+.lk-daten[hidden]{display:none}
+.lk-daten dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:0}
+.lk-daten dt{color:#C9D8F5;font-weight:600}
+.lk-daten dd{margin:0;overflow-wrap:anywhere}
+.lk-daten p{margin:8px 0 0;color:#C9D8F5}
 .lk-zurueck{left:10px;top:50%;transform:translateY(-50%)}
 .lk-vor{right:10px;top:50%;transform:translateY(-50%)}
 @media (hover:none) and (pointer:coarse){.lk-zurueck,.lk-vor{display:none}}

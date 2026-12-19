@@ -64,6 +64,7 @@ foreach ($d in $dateien) {
     $bild = [System.Drawing.Image]::FromStream($ms)
     try {
       $datum = Get-Aufnahmedatum $bild $d.FullName
+      $info = Get-Aufnahmedaten $bild
       Set-Ausrichtung $bild
       $name = (Get-DateiName $d.BaseName) + '.jpg'
       $gross = Save-Verkleinert $bild $MaxKante (Join-Path $ziel $name)
@@ -77,14 +78,22 @@ foreach ($d in $dateien) {
   if ($Text) { $text = $Text }
   elseif ($d.BaseName -match '^(GGA|PXL|IMG|DSC|LRM|MVIMG|P\d|\d)') { $text = '' }
   else { $text = ($d.BaseName -replace '_', ' ').Trim() }
-  $liste += [pscustomobject]@{ datei = $name; text = $text; b = $gross[0]; h = $gross[1]; datum = $datum }
+  $liste += [pscustomobject]@{ datei = $name; text = $text; b = $gross[0]; h = $gross[1]; datum = $datum; info = $info }
   Write-Host ("OK  {0,-40} {1}x{2}  ohne Metadaten" -f $name, $gross[0], $gross[1])
 }
 
 $liste = $liste | Sort-Object datum
 $eintraege = $liste | ForEach-Object {
   $t = $_.text -replace '\\', '\\' -replace "'", "\'"
-  "    { datei: '$($_.datei)', text: '$t', b: $($_.b), h: $($_.h) }"
+  $i = ''
+  if ($_.info.Count) {
+    $felder = foreach ($k in $_.info.Keys) {
+      $v = $_.info[$k]
+      if ($v -is [bool]) { "${k}: $("$v".ToLower())" } elseif ($v -is [int]) { "${k}: $v" } else { "${k}: '$($v -replace '\\', '\\' -replace "'", "\'")'" }
+    }
+    $i = "info: { $($felder -join ', ') }, "
+  }
+  "    { datei: '$($_.datei)', text: '$t', ${i}b: $($_.b), h: $($_.h) }"
 }
 $js = @"
 /* Erzeugt von tools/Fotos-Vorbereiten.ps1 am $(Get-Date -Format 'yyyy-MM-dd HH:mm'). Bildtexte darfst du hier direkt anpassen. */

@@ -45,7 +45,7 @@
 
   // Foto-Galerien: Daten kommen aus assets/fotos/<album>/album.js (vom Foto-Skript erzeugt)
   var alben = window.GALERIE || {};
-  var leuchtkasten = null, lkBild, lkC, lkText, aktuelleListe = [], aktuellerIndex = 0, zuletztFokus = null;
+  var leuchtkasten = null, lkBild, lkC, lkText, lkDaten, aktuelleListe = [], aktuellerIndex = 0, zuletztFokus = null;
 
   function leuchtkastenBauen() {
     leuchtkasten = document.createElement('div');
@@ -55,6 +55,8 @@
     leuchtkasten.setAttribute('aria-label', 'Fotoansicht');
     leuchtkasten.innerHTML =
       '<figure><div class="lk-bild"><img alt=""><span class="foto-c" hidden></span></div><figcaption></figcaption></figure>' +
+      '<div class="lk-daten" id="lk-daten" hidden></div>' +
+      '<button class="lk-knopf lk-info" type="button" aria-label="Informationen zum Foto" aria-controls="lk-daten" aria-expanded="false">i</button>' +
       '<button class="lk-knopf lk-zu" type="button" aria-label="Schließen">×</button>' +
       '<button class="lk-knopf lk-voll" type="button" aria-label="Vollbild" hidden>⛶</button>' +
       '<button class="lk-knopf lk-zurueck" type="button" aria-label="Vorheriges Foto">‹</button>' +
@@ -63,6 +65,8 @@
     lkBild = leuchtkasten.querySelector('img');
     lkC = leuchtkasten.querySelector('.foto-c');
     lkText = leuchtkasten.querySelector('figcaption');
+    lkDaten = leuchtkasten.querySelector('.lk-daten');
+    leuchtkasten.querySelector('.lk-info').addEventListener('click', datenUmschalten);
     leuchtkasten.querySelector('.lk-zu').addEventListener('click', schliessen);
     leuchtkasten.querySelector('.lk-zurueck').addEventListener('click', function () { zeigen(aktuellerIndex - 1); });
     leuchtkasten.querySelector('.lk-vor').addEventListener('click', function () { zeigen(aktuellerIndex + 1); });
@@ -78,6 +82,14 @@
     document.addEventListener('keydown', function (e) {
       if (!leuchtkasten.classList.contains('offen')) return;
       if (e.key === 'Escape') schliessen();
+      if (e.key === 'i' || e.key === 'I') datenUmschalten();
+      // Die Tab-Taste bleibt in der Großansicht und wandert nur über ihre Knöpfe
+      if (e.key === 'Tab') {
+        var ks = Array.prototype.filter.call(leuchtkasten.querySelectorAll('button'), function (k) { return k.getClientRects().length > 0; });
+        var jetzt = ks.indexOf(document.activeElement);
+        e.preventDefault();
+        ks[jetzt < 0 ? 0 : (jetzt + (e.shiftKey ? -1 : 1) + ks.length) % ks.length].focus();
+      }
       if (e.key === 'ArrowLeft') zeigen(aktuellerIndex - 1);
       if (e.key === 'ArrowRight') zeigen(aktuellerIndex + 1);
     });
@@ -127,6 +139,41 @@
     el.addEventListener('touchcancel', function () { aktiv = false; bild.style.transform = ''; });
   }
 
+  // Aufnahmedaten zum Foto (Knopf „i“); bleiben beim Blättern offen
+  function datenUmschalten() {
+    lkDaten.hidden = !lkDaten.hidden;
+    leuchtkasten.querySelector('.lk-info').setAttribute('aria-expanded', lkDaten.hidden ? 'false' : 'true');
+  }
+
+  function datenZeigen(f) {
+    var i = f.info || {};
+    var zeit = String(i.zeit || '').match(/^(\d{4})-(\d\d)-(\d\d)T(\d\d:\d\d)/);
+    var zeilen = [
+      ['Dateiname', f.datei],
+      ['Aufnahmezeit', zeit ? zeit[3] + '.' + zeit[2] + '.' + zeit[1] + ', ' + zeit[4] + ' Uhr' : ''],
+      ['Kamera', i.kamera],
+      ['Objektiv', i.objektiv],
+      ['ISO', i.iso],
+      ['Blende', i.blende],
+      ['Verschlusszeit', i.verschluss],
+      ['Blitz', typeof i.blitz === 'boolean' ? (i.blitz ? 'ausgelöst' : 'nicht ausgelöst') : '']
+    ];
+    lkDaten.textContent = '';
+    var dl = document.createElement('dl');
+    zeilen.forEach(function (z) {
+      if (!z[1]) return;
+      var dt = document.createElement('dt'), dd = document.createElement('dd');
+      dt.textContent = z[0]; dd.textContent = z[1];
+      dl.appendChild(dt); dl.appendChild(dd);
+    });
+    lkDaten.appendChild(dl);
+    if (!f.info) {
+      var p = document.createElement('p');
+      p.textContent = 'Für dieses Foto sind keine Aufnahmedaten gespeichert.';
+      lkDaten.appendChild(p);
+    }
+  }
+
   function nachladen(i) {
     var n = aktuelleListe.length;
     [i + 1, i - 1].forEach(function (k) { new Image().src = aktuelleListe[(k + n) % n].gross; });
@@ -141,6 +188,7 @@
     lkC.textContent = f.c || '';
     lkC.hidden = !f.c;
     lkText.textContent = (f.text ? f.text + ' · ' : '') + (aktuellerIndex + 1) + ' / ' + n;
+    datenZeigen(f);
     nachladen(aktuellerIndex);
   }
 
@@ -171,6 +219,7 @@
   document.querySelectorAll('[data-album]').forEach(function (ziel) {
     var name = ziel.getAttribute('data-album');
     var thema = (ziel.getAttribute('aria-label') || '').replace(/^Fotos:\s*/, '');
+    if (thema === 'Fotos') thema = ''; // Sammelthema ohne eigenen Namen: kein Bildtext
     var album = alben[name];
     var basis = ziel.getAttribute('data-pfad') || '';
     if (!album || !album.fotos || !album.fotos.length) {
@@ -184,7 +233,7 @@
       return;
     }
     var liste = album.fotos.map(function (f) {
-      return { gross: basis + f.datei, klein: basis + 'klein/' + f.datei, text: f.text || thema, c: f.c || '', b: f.b, h: f.h };
+      return { gross: basis + f.datei, klein: basis + 'klein/' + f.datei, text: f.text || thema, c: f.c || '', datei: f.datei, info: f.info, b: f.b, h: f.h };
     });
     liste.forEach(function (f) {
       alleFotos.push(f);
