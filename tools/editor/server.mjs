@@ -266,14 +266,32 @@ const vorschau = createServer(async (req, res) => {
   }
 });
 
+const adresse = `http://127.0.0.1:${EDITOR_PORT}`;
+const mitBrowser = !process.argv.includes('--kein-browser');
+
+// Antwortet auf dem Editor-Port schon unser Editor (z. B. nach einem Browser-Absturz)?
+async function editorLaeuft() {
+  try {
+    const r = await fetch(adresse, { signal: AbortSignal.timeout(2000) });
+    return (await r.text()).includes('<title>Editor · georgaigner.net</title>');
+  } catch { return false; }
+}
+
 function starten(server, port, name) {
   return new Promise((ok) => {
-    server.once('error', (e) => { console.error(e.code === 'EADDRINUSE' ? `${name}: Port ${port} ist schon belegt (läuft der Editor schon?).` : e.message); process.exit(1); });
+    server.once('error', async (e) => {
+      if (e.code === 'EADDRINUSE' && await editorLaeuft()) {
+        console.log(`Der Editor läuft schon: ${adresse}`);
+        if (mitBrowser) exec(`start "" "${adresse}"`, () => process.exit(0)); else process.exit(0);
+        return;
+      }
+      console.error(e.code === 'EADDRINUSE' ? `${name}: Port ${port} ist von einem anderen Programm belegt.` : e.message);
+      process.exit(1);
+    });
     server.listen(port, '127.0.0.1', ok);
   });
 }
 await starten(vorschau, VORSCHAU_PORT, 'Vorschau');
 await starten(editor, EDITOR_PORT, 'Editor');
-const adresse = `http://127.0.0.1:${EDITOR_PORT}`;
 console.log(`Editor läuft: ${adresse}\nVorschau:     http://127.0.0.1:${VORSCHAU_PORT}\n\nDieses Fenster offen lassen. Zum Beenden: Strg+C oder Fenster schließen.`);
-if (!process.argv.includes('--kein-browser')) exec(`start "" "${adresse}"`);
+if (mitBrowser) exec(`start "" "${adresse}"`);

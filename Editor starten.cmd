@@ -8,4 +8,5 @@ if errorlevel 1 (
   exit /b 1
 )
 node tools\editor\server.mjs
-pause
+rem Fenster nur bei einem Fehler offen halten
+if errorlevel 1 pause
