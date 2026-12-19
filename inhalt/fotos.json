@@ -84,8 +84,8 @@
       "themen": [
         {
           "id": "fotos",
-          "name": "Fotos",
-          "text": ""
+          "name": "Im Zentrum",
+          "text": "Im Zentrum von Graz, rund um den Hauptplatz und den friendly alien."
         },
         {
           "id": "schlossberg",
@@ -96,6 +96,11 @@
           "id": "reininghaus",
           "name": "Reininghaus",
           "text": "Ein neuer Stadtteil entsteht in unmittelbarer Nähe zum Zentrum."
+        },
+        {
+          "id": "ein-bisschen-ausserhalb",
+          "name": "Ein bisschen außerhalb",
+          "text": "Eggenberg, Kalvarienberg, Plabutsch, Schöckl, Rein... alles schon ein wenig außerhalb"
         }
       ],
       "seitenBeschreibung": "Fotos: Graz",
