@@ -26,6 +26,7 @@ window.GALERIE['graz/fotos'] = {
     { datei: 'lrm-20251213-165655.jpg', text: '', info: { zeit: '2025-12-13T16:56:55', kamera: 'Google Pixel 8 Pro', objektiv: 'Pixel 8 Pro back camera 6.9mm f/1.68', brennweite: '6,9 mm (Kleinbild: 24 mm)', iso: 295, blende: 'f/1.7', verschluss: '1/17 s' }, b: 1920, h: 1080 },
     { datei: 'lrm-20251213-194505.jpg', text: '', info: { zeit: '2025-12-13T19:45:05', kamera: 'Google Pixel 8 Pro', objektiv: 'Pixel 8 Pro back camera 6.9mm f/1.68', brennweite: '6,9 mm (Kleinbild: 24 mm)', iso: 413, blende: 'f/1.7', verschluss: '1/25 s' }, b: 1920, h: 1444 },
     { datei: 'lrm-20260815-154435.jpg', text: '', info: { zeit: '2026-08-15T15:44:35', kamera: 'Google Pixel 8 Pro', objektiv: 'Pixel 8 Pro back camera 6.9mm f/1.68', brennweite: '6,9 mm (Kleinbild: 24 mm)', iso: 21, blende: 'f/1.7', verschluss: '1/610 s' }, b: 1920, h: 1444 },
-    { datei: '20221019-gga04704-2-bearbeitet.jpg', text: '', info: { zeit: '2022-10-19T07:15:43', kamera: 'SONY ILCE-7RM4', objektiv: 'FE 24-240mm F3.5-6.3 OSS', brennweite: '48 mm', iso: 100, blende: 'f/4.5', verschluss: '1/30 s', blitz: false }, b: 1920, h: 1440 }
+    { datei: '20221019-gga04704-2-bearbeitet.jpg', text: '', info: { zeit: '2022-10-19T07:15:43', kamera: 'SONY ILCE-7RM4', objektiv: 'FE 24-240mm F3.5-6.3 OSS', brennweite: '48 mm', iso: 100, blende: 'f/4.5', verschluss: '1/30 s', blitz: false }, b: 1920, h: 1440 },
+    { datei: '20221019-gga04700-2.jpg', text: '', info: { zeit: '2022-10-19T07:14:18', kamera: 'SONY ILCE-7RM4', objektiv: 'FE 24-240mm F3.5-6.3 OSS', brennweite: '25 mm', iso: 100, blende: 'f/4.5', verschluss: '1/50 s', blitz: false }, b: 1920, h: 1200 }
   ]
 };
