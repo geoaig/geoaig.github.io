@@ -34,6 +34,7 @@ window.GALERIE['graz/ein-bisschen-ausserhalb'] = {
     { datei: 'pxl-20251019-092904169.jpg', text: '', info: { zeit: '2025-10-19T11:29:04', kamera: 'Google Pixel 8 Pro', objektiv: 'Pixel 8 Pro back camera 18.0mm f/2.8', brennweite: '18 mm (Kleinbild: 110 mm)', iso: 15, blende: 'f/2.8', verschluss: '1/170 s', blitz: false }, b: 1920, h: 1446 },
     { datei: 'lrm-20260110-130955.jpg', text: '', info: { zeit: '2026-01-10T13:09:55', kamera: 'Google Pixel 8 Pro', objektiv: 'Pixel 8 Pro back camera 6.9mm f/1.68', brennweite: '6,9 mm (Kleinbild: 24 mm)', iso: 21, blende: 'f/1.7', verschluss: '1/1050 s' }, b: 1920, h: 1080 },
     { datei: '20221026-gga04732.jpg', text: '', info: { zeit: '2022-10-26T16:29:40', kamera: 'SONY ILCE-7RM4', objektiv: '105mm F2.8', brennweite: '105 mm', iso: 100, blende: 'f/4.5', verschluss: '1/320 s', blitz: false }, b: 1920, h: 1280 },
-    { datei: '20221026-gga04729.jpg', text: '', info: { zeit: '2022-10-26T16:25:40', kamera: 'SONY ILCE-7RM4', objektiv: '105mm F2.8', brennweite: '105 mm', iso: 100, blende: 'f/4.5', verschluss: '1/500 s', blitz: false }, b: 1280, h: 1920 }
+    { datei: '20221026-gga04729.jpg', text: '', info: { zeit: '2022-10-26T16:25:40', kamera: 'SONY ILCE-7RM4', objektiv: '105mm F2.8', brennweite: '105 mm', iso: 100, blende: 'f/4.5', verschluss: '1/500 s', blitz: false }, b: 1280, h: 1920 },
+    { datei: '20210807-gg000174.jpg', text: 'Ruine Gösting', info: { zeit: '2021-08-07T19:56:26', kamera: 'SONY ILCE-7RM4', objektiv: 'FE 85mm F1.8', brennweite: '85 mm', iso: 100, blende: 'f/4.5', verschluss: '1/160 s', blitz: false }, b: 1920, h: 1080 }
   ]
 };

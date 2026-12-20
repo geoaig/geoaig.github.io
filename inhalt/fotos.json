@@ -131,6 +131,22 @@
       "titelbildAlt": "Nyhavn in Kopenhagen",
       "einleitung": "Auf dem Weg nach Grönland war ein Zwischenstop in Kopenhagen notwendig, der zu einem kurzen Fotospaziergang genutzt wurde.",
       "zeile": "August 2026"
+    },
+    {
+      "id": "st-veit-im-pongau",
+      "titel": "St. Veit im Pongau",
+      "untertitel": "Reha dort wo auch Thomas Bernhard auf Kur war",
+      "kommend": false,
+      "zeile": "",
+      "einleitung": "",
+      "seitenBeschreibung": "",
+      "themen": [
+        {
+          "id": "fotos",
+          "name": "Fotos",
+          "text": ""
+        }
+      ]
     }
   ]
 }
