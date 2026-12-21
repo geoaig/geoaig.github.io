@@ -116,6 +116,11 @@ async function fotosSpeichern(album, thema, body) {
     if (!o) throw new Fehler('Unbekanntes Foto: ' + f?.datei);
     neu.push({ ...o, text: String(f.text ?? '').slice(0, 300), c: String(f.c ?? o.c ?? '').slice(0, 200) });
   }
+  // Gelöscht wird nur, was ausdrücklich zum Löschen markiert ist. Fotos, die die Editor-Seite noch nicht
+  // kennt (z. B. inzwischen aus Lightroom importiert), bleiben erhalten und kommen ans Ende.
+  const weg = new Set(Array.isArray(body.geloescht) ? body.geloescht : []);
+  const gemeldet = new Set(neu.map((f) => f.datei));
+  neu.push(...alt.filter((f) => !gemeldet.has(f.datei) && !weg.has(f.datei)));
   const bleiben = new Set(neu.map((f) => f.datei));
   const ordner = albumPfad(WURZEL, name);
   for (const f of alt) if (!bleiben.has(f.datei)) for (const unter of ['', 'klein']) await rm(join(ordner, unter, f.datei), { force: true });

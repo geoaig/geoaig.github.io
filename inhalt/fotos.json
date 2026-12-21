@@ -147,6 +147,22 @@
           "text": ""
         }
       ]
+    },
+    {
+      "id": "tiere-und-pflanzen",
+      "titel": "Tiere und Pflanzen",
+      "untertitel": "alles was kreucht und fleucht",
+      "kommend": false,
+      "zeile": "",
+      "einleitung": "",
+      "seitenBeschreibung": "",
+      "themen": [
+        {
+          "id": "fotos",
+          "name": "Fotos",
+          "text": ""
+        }
+      ]
     }
   ]
 }

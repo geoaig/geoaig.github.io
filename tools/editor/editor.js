@@ -529,7 +529,8 @@
     for (const a of zustand.fotoAlben) for (const t of a.themen) {
       if (!t._dirty) continue;
       const liste = t.fotos.filter((f) => !f._lokal.weg).map((f) => ({ datei: f.datei, text: f._lokal.text, c: f._lokal.c }));
-      const erg = await api('PUT', `/api/fotos/${a.id}/${t.id}`, { fotos: liste });
+      const geloescht = t.fotos.filter((f) => f._lokal.weg).map((f) => f.datei);
+      const erg = await api('PUT', `/api/fotos/${a.id}/${t.id}`, { fotos: liste, geloescht });
       t.fotos = erg.fotos;
     }
     sauber();
@@ -596,6 +597,8 @@
 
   $('#knopf-online').addEventListener('click', () => oeffne('veroeffentlichen'));
   setInterval(onlineZahl, 15000);
+  // Zurück im Editor: inzwischen importierte Fotos (Lightroom) anzeigen, sofern nichts Ungespeichertes offen ist
+  window.addEventListener('focus', () => { if (zustand.seite?.spezial === 'fotos' && !zustand.geaendert && !zustand.auswahl?.size) fotosAnsicht().catch(() => {}); });
   window.addEventListener('focus', onlineZahl);
 
   $('#knopf-speichern').addEventListener('click', async () => {

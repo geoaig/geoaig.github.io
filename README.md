@@ -21,6 +21,13 @@ http://127.0.0.1:8090 im Browser, nur von diesem Rechner aus erreichbar.
 - **Veröffentlichen**: zeigt, was sich geändert hat, prüft auf Privates (E-Mail-Adressen im Klartext, IP-Adressen
   aus dem Heimnetz, auch in Bildtexten und Copyright-Angaben) und lädt nach deiner Bestätigung zu GitHub hoch. Ein bis zwei Minuten später ist es online.
 
+### Direkt aus Lightroom Classic
+
+Einmalig: *Datei → Zusatzmodul-Manager → Hinzufügen* und den Ordner `tools/lightroom/georgaigner.lrplugin` wählen.
+Danach Fotos markieren, *Datei → Exportieren*, oben bei „Exportieren auf“ **georgaigner.net** wählen, Album und Thema
+einstellen und exportieren. Standardmäßig gibt es keinen Bildtext; wahlweise kommt er aus Titel oder Bildunterschrift. Wird eine Aufnahme noch einmal
+exportiert (z. B. nach neuer Bearbeitung), ersetzt sie die alte Fassung. Veröffentlicht wird weiterhin im Editor.
+
 Termine auf der Musik-Seite verschwinden von selbst am Tag nach dem letzten Datum.
 Auszeichnung in Texten: `[Linktext](https://adresse)` und `**fett**`.
 
