@@ -146,7 +146,9 @@
           "name": "Fotos",
           "text": ""
         }
-      ]
+      ],
+      "titelbild": "fotos/klein/20220412-gga01983-bearbeitet.jpg",
+      "titelbildAlt": ""
     },
     {
       "id": "tiere-und-pflanzen",
@@ -162,7 +164,9 @@
           "name": "Fotos",
           "text": ""
         }
-      ]
+      ],
+      "titelbild": "fotos/klein/dsc01370.jpg",
+      "titelbildAlt": ""
     }
   ]
 }
