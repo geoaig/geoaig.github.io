@@ -13,6 +13,8 @@ window.GALERIE['st-veit-im-pongau/fotos'] = {
     { datei: '20201004-dsc07259-bearbeitet.jpg', text: '', info: { zeit: '2020-10-04T15:05:17', kamera: 'SONY ILCE-9', objektiv: 'FE 24-240mm F3.5-6.3 OSS', brennweite: '24 mm', iso: 320, blende: 'f/8', verschluss: '1/400 s', blitz: false }, b: 2000, h: 1333 },
     { datei: '20210626-dsc03730.jpg', text: '', info: { zeit: '2021-06-26T20:54:09', kamera: 'SONY ILCE-9', objektiv: 'DT 0mm F0 SAM', brennweite: '16 mm (Kleinbild: 24 mm)', iso: 100, blende: 'f/7.1', verschluss: '1/4 s', blitz: false }, b: 2000, h: 1125 },
     { datei: '20210630-dsc04270-pano-2.jpg', text: '', info: { zeit: '2021-06-30T23:46:46', kamera: 'SONY ILCE-9', objektiv: 'DT 0mm F0 SAM', brennweite: '16 mm (Kleinbild: 24 mm)', iso: 1250, blende: 'f/4', verschluss: '13 s', blitz: false }, b: 1920, h: 1505 },
-    { datei: 'gga09573.jpg', text: '', info: { zeit: '2026-12-24T11:40:42', kamera: 'SONY ILCE-7RM4', objektiv: 'FE 24-105mm F4 G OSS', brennweite: '105 mm', iso: 400, blende: 'f/5', verschluss: '1/800 s', blitz: false }, b: 2000, h: 1333 }
+    { datei: 'gga09573.jpg', text: '', info: { zeit: '2026-12-24T11:40:42', kamera: 'SONY ILCE-7RM4', objektiv: 'FE 24-105mm F4 G OSS', brennweite: '105 mm', iso: 400, blende: 'f/5', verschluss: '1/800 s', blitz: false }, b: 2000, h: 1333 },
+    { datei: '20200930-dsc07173.jpg', text: '', info: { zeit: '2020-09-30T18:25:29', kamera: 'SONY ILCE-9', objektiv: 'DT 0mm F0 SAM', brennweite: '16 mm (Kleinbild: 24 mm)', iso: 250, blende: 'f/9', verschluss: '1/100 s', blitz: false }, b: 2000, h: 1125 },
+    { datei: '20201004-dsc07259-bearbeitet-2.jpg', text: '', info: { zeit: '2020-10-04T15:05:17', kamera: 'SONY ILCE-9', objektiv: 'FE 24-240mm F3.5-6.3 OSS', brennweite: '24 mm', iso: 320, blende: 'f/8', verschluss: '1/400 s', blitz: false }, b: 2000, h: 1125 }
   ]
 };

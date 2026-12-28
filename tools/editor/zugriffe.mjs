@@ -23,9 +23,15 @@ async function abfragen(name, token, pfad, parameter, nochmal = true) {
     });
   } catch { throw fehler('GoatCounter ist gerade nicht erreichbar. Bist du online?', 502); }
   if (r.status === 429 && nochmal) { await warte(1000 * Math.min(10, Number(r.headers.get('x-rate-limit-reset')) || 1)); return abfragen(name, token, pfad, parameter, false); }
+  // GoatCounter antwortet beim ersten Aufruf mit einem Schlüssel und danach einmal am Tag manchmal mit 404,
+  // beim zweiten Versuch klappt es (github.com/arp242/goatcounter/issues/948)
+  if ((r.status === 404 || r.status >= 500) && nochmal) { await warte(500); return abfragen(name, token, pfad, parameter, false); }
   if (r.status === 401) throw fehler('GoatCounter nimmt den Schlüssel nicht an. Bitte neu eintragen.', 401);
   if (r.status === 403) throw fehler('Dem Schlüssel fehlt das Recht, Statistiken zu lesen.', 401);
-  if (!r.ok) throw fehler(`GoatCounter antwortet mit Fehler ${r.status}.`, 502);
+  if (!r.ok) {
+    const grund = await r.json().then((j) => j.error || j.Error, () => '');
+    throw fehler(`GoatCounter antwortet mit Fehler ${r.status}${grund ? ` (${String(grund).slice(0, 200)})` : ''}.`, 502);
+  }
   try { return await r.json(); } catch { throw fehler('GoatCounter hat unlesbar geantwortet.', 502); }
 }
 
