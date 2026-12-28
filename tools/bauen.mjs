@@ -32,6 +32,7 @@ export const SYMBOLE = {
   partitur: S('<path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 14h7M9 17h7"/>'),
   geld: S('<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/>'),
   kalender: S('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'),
+  wetter: S('<path d="M6.5 20h8.5a4 4 0 0 0 .4-8 5.2 5.2 0 0 0-10 1.1A3.5 3.5 0 0 0 6.5 20z"/><path d="M13.5 7.4a3.6 3.6 0 0 1 5.3 4.5M15.5 2v1.6M22 8.5h-1.6M20.1 3.9 19 5"/>'),
   globus: S('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'),
 };
 
