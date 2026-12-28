@@ -1,5 +1,5 @@
 // Beschreibt, welche Formulare der Editor für die Dateien in inhalt/ zeigt.
-// Feldarten: text, area, absaetze (Liste von Absätzen), tags, datum, ja-nein, symbol, icon, bannerbild, albumfoto, id
+// Feldarten: text, area, absaetze (Liste von Absätzen), tags, datum, ja-nein, symbol, icon, bannerbild, screenshot, albumfoto, id
 //            gruppe (Felder zusammengefasst), liste (wiederholbare Einträge)
 
 const SCHREIBWEISE = 'Links: [Text](https://adresse), fett: **Wort**';
@@ -129,6 +129,7 @@ export const SEITEN = [
               { k: 'name', t: 'text', l: 'Name' },
               { k: 'icon', t: 'icon', l: 'Symbol oder Bild' },
               { k: 'text', t: 'area', l: 'Beschreibung', zeilen: 3 },
+              { k: 'bild', t: 'screenshot', l: 'Screenshot (optional)' },
               { k: 'tags', t: 'tags', l: 'Schlagwörter', hilfe: 'Mit Komma trennen, z. B. Windows, Flutter' },
               { k: 'linkText', t: 'text', l: 'Link: Beschriftung (optional)' },
               { k: 'linkUrl', t: 'text', l: 'Link: Adresse (optional)' },

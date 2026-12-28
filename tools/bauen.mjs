@@ -131,6 +131,7 @@ export function pruefen(inhalt) {
     if (/localhost|\.myds\.me|synology|passwor[dt]/i.test(s)) warnungen.push(`${pfad}: enthält „${s.match(/localhost|\.myds\.me|synology|passwor[dt]/i)[0]}“. Ist das gewollt?`);
   }
   const datei = (pfad, wo) => { if (pfad && !existsSync(join(WURZEL, pfad))) fehler.push(`${wo}: Datei ${pfad} fehlt.`); };
+  for (const g of inhalt.it.gruppen) for (const p of g.projekte) if (p.bild) { datei(p.bild.src, `Projekt „${p.name}“, Screenshot`); datei(p.bild.klein, `Projekt „${p.name}“, Screenshot (klein)`); }
   datei(inhalt.start.buehne.bild?.src, 'Startseite, Titelbild');
   datei(inhalt.start.buehne.bild?.klein, 'Startseite, Titelbild (klein)');
   for (const a of inhalt.fotos.alben) if (!a.kommend && a.titelbild) datei(`assets/fotos/${a.id}/${a.titelbild}`, `Album „${a.titel}“, Titelbild`);
@@ -406,7 +407,8 @@ ${kommende.map((t) => `            <li data-bis="${t.bis || t.von}"><span class=
     return `          <article class="kachel" id="${p.id}">
             ${bildHtml}
             <h3>${inl(p.name)}</h3>
-            <p>${inl(p.text)}</p>${p.linkUrl ? `\n            <p><a href="${escA(p.linkUrl)}">${inl(p.linkText || p.linkUrl)}</a></p>` : ''}
+            <p>${inl(p.text)}</p>${p.linkUrl ? `\n            <p><a href="${escA(p.linkUrl)}">${inl(p.linkText || p.linkUrl)}</a></p>` : ''}${p.bild ? `
+            <a class="kachel-bild" href="${escA(p.bild.src)}" data-bild="${escA(p.name)}"><img src="${escA(p.bild.klein)}" alt="Screenshot: ${escA(p.name)}" loading="lazy"></a>` : ''}
             <div class="tags">${(p.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
           </article>`;
   };

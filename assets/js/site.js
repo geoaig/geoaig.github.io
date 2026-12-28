@@ -189,6 +189,7 @@
     lkC.textContent = f.c || '';
     lkC.hidden = !f.c;
     lkText.textContent = (f.text ? f.text + ' · ' : '') + (aktuellerIndex + 1) + ' / ' + n;
+    leuchtkasten.classList.toggle('ohne-info', !!f.ohneInfo); // Screenshots haben keine Aufnahmedaten
     datenZeigen(f);
     nachladen(aktuellerIndex);
   }
@@ -256,6 +257,17 @@
       }
       b.addEventListener('click', function () { oeffnen(alleFotos, nr); });
       ziel.appendChild(b);
+    });
+  });
+
+  // App-Screenshots (IT-Seite): in derselben Großansicht, ohne JavaScript öffnet der Link das Bild
+  var screenshots = [];
+  document.querySelectorAll('a[data-bild]').forEach(function (a) {
+    var nr = screenshots.push({ gross: a.getAttribute('href'), text: a.getAttribute('data-bild'), ohneInfo: true }) - 1;
+    a.addEventListener('click', function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      oeffnen(screenshots, nr);
     });
   });
 })();

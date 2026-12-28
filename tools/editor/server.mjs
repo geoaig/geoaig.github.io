@@ -72,6 +72,7 @@ async function inhaltSpeichern(name, neu) {
   try {
     const erg = bauen();
     if (name === 'start') await bannerAufraeumen(neu);
+    if (name === 'it') await screenshotsAufraeumen();
     return erg;
   } catch (e) {
     await writeFile(datei, vorher, 'utf8');
@@ -243,6 +244,24 @@ async function fotoHochladen(req, url) {
   });
 }
 
+async function screenshotHochladen(req, url) {
+  const name = String(url.searchParams.get('name') || 'app').replace(/[^a-z0-9-]/g, '').slice(0, 40) || 'app';
+  return nacheinander(async () => {
+    const r = await mitUpload(req, url, 'Foto-Verarbeiten.ps1', () => ['-Album', 'apps', '-Screenshot', '-Name', `${name}-${randomBytes(3).toString('hex')}`]);
+    return { src: `/assets/apps/${r.datei}`, klein: `/assets/apps/klein/${r.datei}`, b: r.b, h: r.h };
+  });
+}
+
+// Screenshots löschen, die kein Projekt mehr verwendet (auch verworfene Uploads dürfen nie online gehen)
+async function screenshotsAufraeumen() {
+  const behalten = new Set(laden().it.gruppen.flatMap((g) => g.projekte).flatMap((p) => [p.bild?.src, p.bild?.klein]).filter(Boolean));
+  for (const unter of ['', 'klein/']) {
+    const ordner = join(WURZEL, 'assets', 'apps', unter);
+    if (!existsSync(ordner)) continue;
+    for (const d of readdirSync(ordner, { withFileTypes: true })) if (d.isFile() && d.name.endsWith('.jpg') && !behalten.has(`/assets/apps/${unter}${d.name}`)) await rm(join(ordner, d.name), { force: true });
+  }
+}
+
 async function bannerHochladen(req, url) {
   return nacheinander(async () => {
     const r = await fotoVerarbeiten(req, url, { album: 'start', banner: true });
@@ -263,6 +282,7 @@ async function gitStand() {
 async function veroeffentlichen(body) {
   const nachricht = String(body?.nachricht || 'Inhalte aktualisiert').replace(/[\r\n]+/g, ' ').trim().slice(0, 200) || 'Inhalte aktualisiert';
   return nacheinander(async () => {
+    await screenshotsAufraeumen();
     bauen();
     const pr = pruefen(laden());
     if (pr.fehler.length) throw new Fehler('Veröffentlichen gestoppt:\n- ' + pr.fehler.join('\n- '), 400, { pruefung: pr });
@@ -311,6 +331,7 @@ const editor = createServer(async (req, res) => {
       if (p === '/api/foto' && m === 'POST') return json(res, 200, await fotoHochladen(req, url));
       if (p === '/api/foto-info' && m === 'POST') return json(res, 200, await fotoInfoNachtragen(req, url));
       if (p === '/api/foto-verschieben' && m === 'POST') { const daten = JSON.parse((await lesen(req)).toString('utf8')); return json(res, 200, await nacheinander(() => fotosVerschieben(daten))); }
+      if (p === '/api/screenshot' && m === 'POST') return json(res, 200, await screenshotHochladen(req, url));
       if (p === '/api/titelbild' && m === 'POST') return json(res, 200, await bannerHochladen(req, url));
       if (p === '/api/pruefung' && m === 'GET') { const inhalt = laden(); const f = pruefeStruktur(inhalt); const pr = pruefen(inhalt); return json(res, 200, { fehler: [...f, ...pr.fehler], warnungen: pr.warnungen }); }
       if (p === '/api/git' && m === 'GET') return json(res, 200, await gitStand());

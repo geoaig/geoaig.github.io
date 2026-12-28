@@ -199,6 +199,7 @@
         break;
       }
       case 'bannerbild': return bannerFeld(f, obj);
+      case 'screenshot': return screenshotFeld(f, obj);
       case 'albumfoto': return albumFotoFeld(f, obj, id, hilfe);
       default: eingabe = h('div', { text: '(unbekannte Feldart ' + f.t + ')' });
     }
@@ -225,6 +226,24 @@
     } });
     return h('div', { class: 'feld' }, h('span', { class: 'bez' }, f.l), bild, datei,
       h('p', { class: 'hilfe' }, 'Querformat, mindestens 2000 Pixel breit. Das Bild wird verkleinert und alle Metadaten (GPS, Kamera) werden entfernt. Der Text steht rechts, links sollte das Bild ruhig sein.'));
+  }
+
+  function screenshotFeld(f, obj) {
+    const b = obj[f.k];
+    const datei = h('input', { type: 'file', accept: 'image/jpeg,image/png,image/bmp', 'aria-label': `Screenshot für ${obj.name || 'dieses Projekt'} wählen`, onchange: async (e) => {
+      const d = e.target.files[0]; if (!d) return;
+      status('Screenshot wird verarbeitet …');
+      try {
+        obj[f.k] = await api('POST', `/api/screenshot?name=${encodeURIComponent(obj.id || slug(obj.name) || 'app')}&dateiname=${encodeURIComponent(d.name)}`, d, true);
+        aenderung(); formularZeichnen();
+        toast('Screenshot übernommen. Zum Speichern „Speichern“ klicken.');
+      } catch (er) { toast(er.message, true); status('Screenshot fehlgeschlagen', true); e.target.value = ''; }
+    } });
+    return h('div', { class: 'feld' }, h('span', { class: 'bez' }, f.l),
+      b ? h('img', { class: 'vorschaubild', alt: 'Aktueller Screenshot', src: '/site' + b.klein }) : null,
+      datei,
+      b ? h('p', {}, h('button', { type: 'button', class: 'knopf knopf--klein knopf--gefahr', onclick: () => { delete obj[f.k]; aenderung(); formularZeichnen(); } }, 'Screenshot entfernen')) : null,
+      h('p', { class: 'hilfe' }, 'Der Screenshot ist öffentlich. Prüfe vorher, dass keine Namen, E-Mail-Adressen, Ordnerpfade, Netzwerk- oder Serveradressen und kein genauer Standort zu sehen sind.'));
   }
 
   function albumFotoFeld(f, obj, id, hilfe) {

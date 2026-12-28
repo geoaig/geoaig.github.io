@@ -20,10 +20,12 @@ param(
   [string]$Name = '',
   [int]$MaxKante = 2000,
   [int]$KleinKante = 640,
-  [ValidateRange(50, 95)][int]$Qualitaet = 82
+  [ValidateRange(50, 95)][int]$Qualitaet = 82,
+  [switch]$Screenshot   # App-Screenshot: nach assets\apps statt zu den Fotos, mit schärferer Kompression
 )
 
 $ErrorActionPreference = 'Stop'
+if ($Screenshot) { $MaxKante = 1600; $Qualitaet = 92 }
 Add-Type -AssemblyName System.Drawing
 
 $jpegCodec = [System.Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object { $_.MimeType -eq 'image/jpeg' }
@@ -32,7 +34,7 @@ $encParams.Param[0] = New-Object System.Drawing.Imaging.EncoderParameter ([Syste
 . (Join-Path $PSScriptRoot 'FotoLib.ps1')
 
 $wurzel = Split-Path -Parent $PSScriptRoot
-$ziel = Join-Path $wurzel ("assets\fotos\" + ($Album -replace '/', '\'))
+$ziel = if ($Screenshot) { Join-Path $wurzel 'assets\apps' } else { Join-Path $wurzel ("assets\fotos\" + ($Album -replace '/', '\')) }
 $zielKlein = Join-Path $ziel 'klein'
 New-Item -ItemType Directory -Force -Path $zielKlein | Out-Null
 
