@@ -1,7 +1,7 @@
 # georgaigner.net
 
 Persönliche Website von Georg Aigner. Statisches HTML, CSS und JavaScript, gehostet auf GitHub Pages.
-Keine Cookies, kein Tracking, keine externen Dienste. Die Schrift wird lokal ausgeliefert.
+Keine Cookies, keine Werbung. Die Schrift wird lokal ausgeliefert. Einziger externer Dienst ist auf Wunsch der Besucherzähler [GoatCounter](https://www.goatcounter.com): Im Editor unter „Allgemein“ den Namen eintragen, mit dem du dort angemeldet bist (aus `NAME.goatcounter.com`). Bleibt das Feld leer, wird nichts eingebunden. Mit Namen kommt auch der passende Abschnitt in die Datenschutzerklärung.
 
 ## Inhalte ändern: der Editor
 

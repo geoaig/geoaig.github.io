@@ -19,7 +19,7 @@
     ] },
     { "titel": "Gestaltung", "projekte": [
       { "id": "marke", "icon": "/assets/marke/logo/geoaig-icon.svg", "name": "GeoaiG", "text": "Mein eigenes Logo und Farbsystem, das alle Apps zusammenhält: Tintenblau, die Schrift Nunito und ein gespiegeltes G am Ende.", "tags": ["Branding", "SVG"] },
-      { "id": "webseite", "icon": "globus", "name": "Diese Webseite", "text": "Statisches HTML, CSS und ein bisschen JavaScript, gehostet auf GitHub Pages. Ohne Cookies und ohne Tracking.", "tags": ["HTML", "CSS", "GitHub Pages"] }
+      { "id": "webseite", "icon": "globus", "name": "Diese Webseite", "text": "Statisches HTML, CSS und ein bisschen JavaScript, gehostet auf GitHub Pages. Ohne Cookies und ohne Werbung.", "tags": ["HTML", "CSS", "GitHub Pages"] }
     ] }
   ],
   "arbeitTitel": "Wie ich arbeite",

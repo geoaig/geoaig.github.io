@@ -85,6 +85,8 @@ export function pruefeStruktur(inhalt) {
   for (const a of inhalt.fotos.alben) if (!a.kommend) doppelt((a.themen || []).map((t) => t.id), `Thema in „${a.titel}“`);
   doppelt(inhalt.it.gruppen.flatMap((g) => g.projekte.map((p) => p.id)), 'IT-Projekt');
   for (const t of inhalt.musik.termine) if (!/^\d{4}-\d{2}-\d{2}$/.test(t.von || '') || (t.bis && !/^\d{4}-\d{2}-\d{2}$/.test(t.bis))) fehler.push(`Termin „${t.text}“: Datum fehlt oder ist ungültig.`);
+  const zaehler = zaehlerName(inhalt);
+  if (zaehler && !ID.test(zaehler)) fehler.push(`Besucherzähler: „${zaehler}“ ist kein gültiger GoatCounter-Name (erlaubt: Kleinbuchstaben, Ziffern, Bindestrich).`);
   return fehler;
 }
 
@@ -139,9 +141,15 @@ export function pruefen(inhalt) {
   return { fehler, warnungen };
 }
 
+// Besucherzähler: nur der Name aus NAME.goatcounter.com, auch die ganze Adresse wird angenommen
+export const zaehlerName = (inhalt) => String(inhalt.allgemein.zaehler || '').trim().toLowerCase()
+  .replace(/^https?:\/\//, '').replace(/\.goatcounter\.com(\/.*)?$/, '');
+
 // ---------------------------------------------------------------- Seitenrahmen
 function bauer(inhalt) {
   const NAME = esc(inhalt.allgemein.name);
+  const zaehler = zaehlerName(inhalt);
+  const zaehlerSkript = zaehler ? `\n  <script data-goatcounter="https://${zaehler}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>` : '';
   const geschrieben = [];
   const schreibe = (pfad, text) => {
     const datei = join(WURZEL, pfad);
@@ -199,7 +207,7 @@ ${inhaltHtml}
       <small>© <span data-jahr>${new Date().getFullYear()}</span> ${NAME}. ${inl(inhalt.allgemein.fusszeile)}</small>
     </div>
   </footer>
-${extraFuss}  <script src="${mitVersion('/assets/js/site.js')}"></script>
+${extraFuss}  <script src="${mitVersion('/assets/js/site.js')}"></script>${zaehlerSkript}
 </body>
 </html>
 `);
@@ -448,13 +456,19 @@ ${ko.links.map((l) => `            <li><a href="${escA(l.url)}" rel="me noopener
   // ---- Rechtstexte
   for (const [name, pfad, titel] of [['offenlegung', 'offenlegung/index.html', 'Offenlegung'], ['datenschutz', 'datenschutz/index.html', 'Datenschutz']]) {
     const r = inhalt[name];
+    // Der Abschnitt zum Besucherzähler erscheint nur, wenn auch wirklich gezählt wird
+    const abschnitte = [...r.abschnitte];
+    if (zaehlerName(inhalt) && r.zaehler) {
+      const nachHosting = abschnitte.findIndex((s) => /hosting/i.test(s.titel)) + 1;
+      abschnitte.splice(nachHosting || abschnitte.length, 0, r.zaehler);
+    }
     seite({
       pfad, aktiv: '', titel, beschreibung: r.beschreibung,
       buehne: buehne(r.buehne),
       inhaltHtml: `
     <section class="abschnitt">
       <div class="huelle lesetext rechtstext">
-${r.abschnitte.map((s) => `        <h2>${inl(s.titel)}</h2>${s.daten && s.daten.length ? `
+${abschnitte.map((s) => `        <h2>${inl(s.titel)}</h2>${s.daten && s.daten.length ? `
         <dl>
 ${s.daten.map((d) => `          <dt>${inl(d.label)}</dt><dd>${inl(d.text)}</dd>`).join('\n')}
         </dl>` : ''}${s.absaetze && s.absaetze.length ? '\n' + absaetze(s.absaetze, '        ') : ''}`).join('\n')}${r.stand ? `\n        <p><small>${inl(r.stand)}</small></p>` : ''}

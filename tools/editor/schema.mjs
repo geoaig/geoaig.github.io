@@ -164,6 +164,7 @@ export const SEITEN = [
     felder: [
       { k: 'name', t: 'text', l: 'Dein Name', hilfe: 'Erscheint im Titel jeder Seite und in der Fußzeile.' },
       { k: 'fusszeile', t: 'text', l: 'Text in der Fußzeile', hilfe: 'Steht hinter „© Jahr Name.“' },
+      { k: 'zaehler', t: 'text', l: 'Besucherzähler: Name bei GoatCounter (optional)', hilfe: 'Nur der Name aus NAME.goatcounter.com. Leer = kein Zähler. Die Zahlen siehst du auf dieser Adresse, nicht im Editor.' },
     ],
   },
   { id: 'veroeffentlichen', titel: 'Veröffentlichen', spezial: 'git' },
@@ -188,6 +189,13 @@ function rechtsseite(id, titel, mitDaten) {
           { k: 'absaetze', t: 'absaetze', l: 'Text', hilfe: 'Absätze durch eine Leerzeile trennen. ' + SCHREIBWEISE },
         ],
       },
+      ...(id === 'datenschutz' ? [{
+        t: 'gruppe', k: 'zaehler', l: 'Abschnitt zum Besucherzähler (erscheint nur, wenn unter „Allgemein“ ein Zähler eingetragen ist)',
+        felder: [
+          { k: 'titel', t: 'text', l: 'Überschrift' },
+          { k: 'absaetze', t: 'absaetze', l: 'Text', hilfe: 'Absätze durch eine Leerzeile trennen. ' + SCHREIBWEISE },
+        ],
+      }] : []),
       { k: 'stand', t: 'text', l: 'Zeile „Stand“ am Ende (optional)', hilfe: 'z. B. „Stand: Dezember 2026“. Bei Änderungen am Datenschutz bitte aktualisieren.' },
     ],
   };
