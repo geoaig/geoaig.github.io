@@ -112,3 +112,22 @@ details.eintrag > .koerper { padding: 6px 16px 6px; border-top: 1px solid var(--
 .menue p { max-width: 240px; margin: 4px 10px; font-size: 14px; }
 .nachtragen { margin: 8px 0 14px; }
 .nachtragen summary { cursor: pointer; font-weight: 700; }
+
+/* Zugriffe */
+.zeitraum { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+.zeitraum .knopf[aria-pressed="true"] { background: var(--primaer); border-color: var(--primaer); color: #fff; }
+.gesamt { margin: 0 0 8px; font-size: 18px; }
+.gesamt b { font-size: 34px; font-weight: 800; }
+.verlauf { display: flex; align-items: stretch; gap: 1px; height: 120px; padding: 8px 8px 0; background: #fff; border: 1px solid var(--rand); border-radius: var(--r); }
+.verlauf span { flex: 1; min-width: 0; display: flex; align-items: flex-end; }
+.verlauf i { display: block; width: 100%; background: var(--blau); border-radius: 2px 2px 0 0; }
+.verlauf span:hover { background: var(--tint); }
+.verlauf-achse { display: flex; justify-content: space-between; color: var(--grau); font-size: 13px; margin: 4px 0 18px; }
+.rang { min-width: 0; margin: 0 0 18px; }
+.rang h2 { font-size: 17px; margin: 0 0 6px; }
+.rang ol { list-style: none; margin: 0; padding: 0; }
+.rang li { position: relative; display: flex; gap: 10px; padding: 3px 8px; margin: 0 0 3px; }
+.rang-balken { position: absolute; inset: 0 auto 0 0; background: var(--tint); border-radius: 6px; }
+.rang-name { position: relative; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rang li b { position: relative; }
+.rang-paar { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 18px; }

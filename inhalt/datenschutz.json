@@ -20,7 +20,7 @@
     ] }
   ],
   "zaehler": { "titel": "Besucherzählung mit GoatCounter", "absaetze": [
-    "Um zu sehen, welche Seiten besucht werden, verwende ich GoatCounter, betrieben von Martin Tournoij in Irland. Dein Browser lädt dafür beim Seitenaufruf ein kleines Skript von gc.zgo.at und meldet die aufgerufene Seite. Gezählt werden die Seite, die verweisende Adresse, Browser und Betriebssystem, Bildschirmbreite, Sprache und der ungefähre Standort, der aus der IP-Adresse abgeleitet wird.",
+    "Um zu sehen, welche Seiten besucht werden, verwende ich GoatCounter, betrieben von Martin Tournoij in Irland. Dein Browser lädt dafür beim Seitenaufruf ein kleines Skript von gc.zgo.at und meldet die aufgerufene Seite. Gezählt werden die Seite, die verweisende Adresse, Browser und Betriebssystem, Bildschirmbreite und der ungefähre Standort, der aus der IP-Adresse abgeleitet wird.",
     "Die IP-Adresse wird nicht gespeichert. Sie wird nur zusammen mit der Browserkennung bis zu 8 Stunden im Arbeitsspeicher gehalten, damit mehrere Aufrufe desselben Besuchs erkannt werden. Es werden keine Cookies gesetzt und nichts in deinem Browser gespeichert. Die Daten liegen laut Anbieter auf Servern in Finnland und Deutschland.",
     "Rechtsgrundlage ist mein berechtigtes Interesse an einer einfachen Reichweitenmessung (Art. 6 Abs. 1 lit. f DSGVO). Details: [Datenschutzerklärung von GoatCounter](https://www.goatcounter.com/help/privacy)."
   ] },

@@ -3,6 +3,8 @@
 Persönliche Website von Georg Aigner. Statisches HTML, CSS und JavaScript, gehostet auf GitHub Pages.
 Keine Cookies, keine Werbung. Die Schrift wird lokal ausgeliefert. Einziger externer Dienst ist auf Wunsch der Besucherzähler [GoatCounter](https://www.goatcounter.com): Im Editor unter „Allgemein“ den Namen eintragen, mit dem du dort angemeldet bist (aus `NAME.goatcounter.com`). Bleibt das Feld leer, wird nichts eingebunden. Mit Namen kommt auch der passende Abschnitt in die Datenschutzerklärung.
 
+Unter „Zugriffe“ zeigt der Editor die Zahlen an. Dafür braucht er einmalig einen API-Schlüssel aus dem GoatCounter-Konto (nur Leserecht für die Statistik). Er wird in `.georgaigner/goatcounter.token` im Benutzerordner gespeichert, nicht im Projekt.
+
 ## Inhalte ändern: der Editor
 
 Doppelklick auf **`Editor starten.cmd`** (Node.js ab Version 18 muss installiert sein, getestet mit Version 26). Es öffnet sich

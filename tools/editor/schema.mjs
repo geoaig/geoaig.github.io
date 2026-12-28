@@ -168,6 +168,7 @@ export const SEITEN = [
     ],
   },
   { id: 'veroeffentlichen', titel: 'Veröffentlichen', spezial: 'git' },
+  { id: 'zugriffe', titel: 'Zugriffe', spezial: 'zugriffe' },
 ];
 
 function rechtsseite(id, titel, mitDaten) {

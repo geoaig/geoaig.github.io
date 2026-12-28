@@ -65,11 +65,12 @@
   // ------------------------------------------------------------ Navigation
   function navZeichnen() {
     const nav = $('#nav'); nav.replaceChildren();
-    const gruppen = [['Seiten', ['start', 'fotos', 'musik', 'it', 'kontakt']], ['Fotos', ['fotos-verwalten']], ['Rechtliches', ['offenlegung', 'datenschutz', 'allgemein']], ['Online stellen', ['veroeffentlichen']]];
+    const gruppen = [['Seiten', ['start', 'fotos', 'musik', 'it', 'kontakt']], ['Fotos', ['fotos-verwalten']], ['Rechtliches', ['offenlegung', 'datenschutz', 'allgemein']], ['Online', ['veroeffentlichen', 'zugriffe']]];
     for (const [titel, ids] of gruppen) {
       nav.append(h('h2', { text: titel }));
       for (const id of ids) {
         const s = zustand.schema.seiten.find((x) => x.id === id);
+        if (!s) continue; // das laufende Programm kennt den Bereich noch nicht (Neustart nötig)
         nav.append(h('button', { type: 'button', 'aria-current': zustand.seite?.id === id ? 'page' : null, onclick: () => oeffne(id) }, s.titel));
       }
     }
@@ -97,6 +98,7 @@
     try {
       if (zustand.seite.spezial === 'fotos') await fotosAnsicht();
       else if (zustand.seite.spezial === 'git') await gitAnsicht();
+      else if (zustand.seite.spezial === 'zugriffe') await zugriffeAnsicht();
       else await formularAnsicht();
     } catch (e) { $('#inhalt').replaceChildren(h('div', { class: 'meldung-fehler' }, e.message)); }
     onlineZahl();
@@ -582,6 +584,86 @@
         gruppen.sonst.length ? h('p', { class: 'hilfe' }, 'Unter „Sonstiges“ stehen Programmdateien der Website oder des Editors (zum Beispiel Layout oder Funktionen, die im Chat geändert wurden). Sie werden mit hochgeladen.') : null),
       h('div', { class: 'feld' }, h('label', { for: 'nachricht' }, 'Kurze Notiz zur Änderung (für dich, nicht öffentlich sichtbar)'), nachricht),
       knopf, log);
+  }
+
+  // ------------------------------------------------------------ Zugriffe
+  const SEITENNAMEN = { '/': 'Startseite', '/fotos/': 'Fotos', '/musik/': 'Musik & Chor', '/it/': 'IT', '/kontakt/': 'Kontakt', '/offenlegung/': 'Offenlegung', '/datenschutz/': 'Datenschutz' };
+  let zugriffeTage = 30;
+
+  function rangliste(titel, zeilen, leer) {
+    const max = Math.max(1, ...zeilen.map((z) => z.zahl));
+    return h('section', { class: 'rang' }, h('h2', { text: titel }),
+      zeilen.length ? h('ol', {}, zeilen.map((z) => h('li', {},
+        h('span', { class: 'rang-balken', style: `width:${(z.zahl / max) * 100}%` }),
+        h('span', { class: 'rang-name', title: z.tipp || z.name || leer }, z.name || leer),
+        h('b', {}, z.zahl.toLocaleString('de-AT'))))) : h('p', { class: 'leer' }, 'Noch nichts.'));
+  }
+
+  async function zugriffeAnsicht() {
+    zustand.speichern = null;
+    vorschauLaden('/');
+    const tage = zugriffeTage;
+    const wurzel = $('#inhalt');
+    const kopf = [h('h1', { text: 'Zugriffe' }), h('p', { class: 'untertitel' }, 'Besuche auf georgaigner.net, gezählt von GoatCounter.')];
+    const noch = () => zustand.seite?.spezial === 'zugriffe' && zugriffeTage === tage; // inzwischen woanders?
+    fuelle(wurzel, kopf, h('p', { class: 'leer' }, 'Lade Zahlen …'));
+
+    const schluesselFeld = () => {
+      const feld = h('input', { type: 'password', id: 'gc-schluessel', autocomplete: 'off', spellcheck: 'false' });
+      const knopf = h('button', { type: 'submit', class: 'knopf knopf--primaer' }, 'Schlüssel speichern');
+      return h('form', { onsubmit: async (ev) => {
+        ev.preventDefault(); knopf.disabled = true;
+        try { await api('PUT', '/api/zugriffe/schluessel', { schluessel: feld.value }); toast('Schlüssel gespeichert.'); await zugriffeAnsicht(); }
+        catch (e) { toast(e.message, true); knopf.disabled = false; }
+      } }, h('div', { class: 'feld' }, h('label', { for: 'gc-schluessel' }, 'API-Schlüssel'), feld), knopf);
+    };
+
+    let d;
+    try { d = await api('GET', '/api/zugriffe?tage=' + tage); }
+    catch (e) {
+      if (noch()) fuelle(wurzel, kopf, h('div', { class: 'meldung-fehler' }, e.message),
+        h('p', {}, h('button', { type: 'button', class: 'knopf knopf--klein', onclick: () => zugriffeAnsicht() }, 'Nochmal versuchen')),
+        e.message.includes('Schlüssel') ? schluesselFeld() : null);
+      return;
+    }
+    if (!noch()) return;
+
+    if (d.fehlt === 'name') {
+      fuelle(wurzel, kopf, h('div', { class: 'meldung-warn' }, 'Trag zuerst unter „Allgemein“ deinen GoatCounter-Namen ein und speichere.'));
+      return;
+    }
+    const adresse = `https://${d.name}.goatcounter.com`;
+    if (d.fehlt === 'schluessel') {
+      fuelle(wurzel, kopf,
+        h('div', { class: 'hinweis' }, h('b', {}, 'Einmalig einrichten: '), 'Damit der Editor die Zahlen lesen darf, braucht er einen Schlüssel aus deinem Konto.',
+          h('ol', {},
+            h('li', {}, h('a', { href: adresse, target: '_blank', rel: 'noopener' }, `${d.name}.goatcounter.com`), ' öffnen und anmelden'),
+            h('li', {}, 'Oben auf deinen Benutzernamen und dann auf „API“ klicken'),
+            h('li', {}, 'Neuen Schlüssel anlegen, nur mit dem Recht zum Lesen der Statistik'),
+            h('li', {}, 'Den Schlüssel hier einfügen'))),
+        schluesselFeld(),
+        h('p', { class: 'hilfe' }, 'Der Schlüssel bleibt auf diesem Rechner, außerhalb des Projektordners, und wird nicht veröffentlicht.'));
+      return;
+    }
+
+    const max = Math.max(1, ...d.verlauf.map((v) => v.zahl));
+    const datum = (t) => t.split('-').reverse().join('.');
+    fuelle(wurzel, kopf,
+      h('div', { class: 'zeitraum' }, [[7, '7 Tage'], [30, '30 Tage'], [90, '90 Tage'], [365, '1 Jahr']].map(([n, t]) =>
+        h('button', { type: 'button', class: 'knopf knopf--klein', 'aria-pressed': String(n === tage), onclick: () => { zugriffeTage = n; zugriffeAnsicht(); } }, t))),
+      h('p', { class: 'gesamt' }, h('b', {}, d.gesamt.toLocaleString('de-AT')), d.gesamt === 1 ? ' Besuch' : ' Besuche'),
+      d.verlauf.length ? h('div', { class: 'verlauf', role: 'img', 'aria-label': `Besuche pro Tag, höchster Wert ${max}` },
+        d.verlauf.map((v) => h('span', { title: `${datum(v.tag)}: ${v.zahl}` }, h('i', { style: `height:${(v.zahl / max) * 100}%` })))) : null,
+      d.verlauf.length ? h('p', { class: 'verlauf-achse' }, h('span', {}, datum(d.verlauf[0].tag)), h('span', {}, `höchstens ${max} am Tag`), h('span', {}, datum(d.verlauf.at(-1).tag))) : null,
+      rangliste('Seiten', d.seiten.map((s) => ({ name: SEITENNAMEN[s.pfad] || s.titel.replace(/ · [^·]*$/, '') || s.pfad, tipp: s.pfad, zahl: s.zahl })), '(ohne Name)'),
+      h('div', { class: 'rang-paar' },
+        rangliste('Woher', d.herkunft, 'Direkt oder unbekannt'), rangliste('Länder', d.laender, 'Unbekannt'),
+        rangliste('Betriebssystem', d.systeme, 'Unbekannt'), rangliste('Browser', d.browser, 'Unbekannt')),
+      h('p', {}, h('a', { href: adresse, target: '_blank', rel: 'noopener' }, 'Alles bei GoatCounter ansehen ↗')),
+      h('p', {}, h('button', { type: 'button', class: 'knopf knopf--klein knopf--gefahr', onclick: async () => {
+        if (!confirm('Den gespeicherten Schlüssel von diesem Rechner entfernen?')) return;
+        try { await api('DELETE', '/api/zugriffe/schluessel'); await zugriffeAnsicht(); } catch (e) { toast(e.message, true); }
+      } }, 'Schlüssel entfernen')));
   }
 
   // ------------------------------------------------------------ Start

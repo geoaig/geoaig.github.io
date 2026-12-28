@@ -12,6 +12,7 @@ import { tmpdir } from 'node:os';
 import { bauen, laden, pruefen, pruefeStruktur, WURZEL, DATEIEN, SYMBOLE, ID } from '../bauen.mjs';
 import { leseAlbum, schreibeAlbum, albumPfad, saubereInfo, DATEI_NAME } from '../lib/album.mjs';
 import { SEITEN } from './schema.mjs';
+import { zugriffe, schluesselSpeichern, schluesselLoeschen } from './zugriffe.mjs';
 
 const EDITOR_PORT = Number(process.env.EDITOR_PORT) || 8090;
 const VORSCHAU_PORT = Number(process.env.VORSCHAU_PORT) || 8080;
@@ -314,6 +315,9 @@ const editor = createServer(async (req, res) => {
       if (p === '/api/pruefung' && m === 'GET') { const inhalt = laden(); const f = pruefeStruktur(inhalt); const pr = pruefen(inhalt); return json(res, 200, { fehler: [...f, ...pr.fehler], warnungen: pr.warnungen }); }
       if (p === '/api/git' && m === 'GET') return json(res, 200, await gitStand());
       if (p === '/api/veroeffentlichen' && m === 'POST') return json(res, 200, await veroeffentlichen(JSON.parse((await lesen(req)).toString('utf8') || '{}')));
+      if (p === '/api/zugriffe' && m === 'GET') return json(res, 200, await zugriffe(url.searchParams.get('tage')));
+      if (p === '/api/zugriffe/schluessel' && m === 'PUT') return json(res, 200, await schluesselSpeichern(JSON.parse((await lesen(req)).toString('utf8')).schluessel));
+      if (p === '/api/zugriffe/schluessel' && m === 'DELETE') return json(res, 200, await schluesselLoeschen());
       return json(res, 404, { fehler: 'Unbekannte Adresse.' });
     }
 
